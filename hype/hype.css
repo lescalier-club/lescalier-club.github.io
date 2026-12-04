@@ -10,6 +10,12 @@ a{color:inherit}
 
 .scene{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;padding:96px 16px 72px;overflow:hidden}
 .fond{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.1)}
+/* 04/12 (Adam : « le zoom est beaucoup trop important sur ma tête ») : la vidéo est verticale. Sur un écran large, on la montre en entier au centre, avec une copie floutée de l'image derrière pour remplir les côtés. Sur téléphone (écran vertical), rien ne change. */
+.fond-flou{display:none}
+@media (min-aspect-ratio:4/5){
+  .fond{object-fit:contain}
+  .fond-flou{display:block;position:absolute;inset:-40px;background:url(/media/adam-belaroia.jpg) center/cover no-repeat;filter:blur(34px) saturate(1.1) brightness(.7);transform:scale(1.08)}
+}
 .voile{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(21,18,14,.35),rgba(21,18,14,.88) 75%),linear-gradient(transparent 60%,var(--nuit))}
 .centre{position:relative;max-width:980px}
 .direct{display:inline-flex;align-items:center;gap:10px;margin:0 0 8px;padding:7px 14px;border:1px solid rgba(244,241,233,.25);border-radius:99px;background:rgba(21,18,14,.45);font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
