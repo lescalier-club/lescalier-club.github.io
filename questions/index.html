@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests; script-src 'self'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://queue.simpleanalyticscdn.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests; script-src 'self' https://scripts.simpleanalyticscdn.com; connect-src https://queue.simpleanalyticscdn.com">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Questions fréquentes · L&#x27;Escalier, club à Montpellier</title>
@@ -132,6 +132,8 @@
  ]
 }
 </script>
+<!-- Mesure d'audience sans cookie (Simple Analytics) -->
+<script async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
 </head>
 <body>
 <header><div class="wrap"><a class="logo" href="/" aria-label="L'Escalier, accueil"><svg viewBox="0 0 60 64" aria-hidden="true"><path d="M3 61 V52 H15 V40 H27 V28 H39 V16 H51" fill="none" stroke="var(--pierre)" stroke-width="5" stroke-linecap="square"/><g transform="translate(39.5 0) scale(1.15)" fill="var(--or)"><rect x="4" y="0" width="2" height="3"/><rect x="3" y="1" width="4" height="1"/><rect x="3" y="3" width="4" height="2"/><rect x="2" y="5" width="6" height="1"/><polygon points="3.6,6 6.4,6 7.4,12 2.6,12"/><rect x="2" y="12" width="6" height="2"/></g></svg><span>L'ESCALIER</span></a><nav aria-label="Pages du club"><a href="/le-club/">Le club</a><a href="/hype/">La hype</a><a href="/rejoindre/">Rejoindre</a><a href="/rendez-vous/">Les rendez-vous</a><a href="/questions/" aria-current="page">Questions</a><a href="/fondateur/">Le fondateur</a><a href="/journal/">Le journal</a></nav></div></header>
