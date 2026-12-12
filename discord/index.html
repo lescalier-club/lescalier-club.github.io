@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://queue.simpleanalyticscdn.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests; script-src 'self' https://scripts.simpleanalyticscdn.com; connect-src https://queue.simpleanalyticscdn.com">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le Discord de L&#x27;Escalier ouvre bientôt</title>
+<meta name="description" content="La communauté gratuite des entrepreneurs de 18 à 30 ans à Montpellier ouvre bientôt. Entre maintenant.">
+<link rel="canonical" href="https://lescalierclub.fr/discord/">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="L'Escalier">
+<meta property="og:url" content="https://lescalierclub.fr/discord/"><meta property="og:title" content="Le Discord de L&#x27;Escalier ouvre bientôt"><meta property="og:description" content="La communauté gratuite des entrepreneurs de 18 à 30 ans à Montpellier ouvre bientôt. Entre maintenant.">
+<meta property="og:image" content="https://lescalierclub.fr/media/partage-or.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/media/icone-or.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,700;62..125,900&family=Instrument+Serif&display=swap">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--encre:#2b2118;--or:#f4c247;--ciel:#eedfc6}
+html,body{height:100%}
+body{font-family:Archivo,system-ui,sans-serif;color:var(--encre);background:var(--ciel);overflow-x:hidden}
+.scene{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden}
+.vue{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 60%;transform-origin:50% 92%;animation:monter 5s cubic-bezier(.16,.8,.24,1) both}
+.scene::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to bottom,rgba(250,240,222,.7),rgba(250,240,222,0) 40%,rgba(30,20,10,0) 72%,rgba(30,20,10,.5))}
+.marque,h1,.sous,.porte{position:relative;z-index:2;animation:venir 1.1s cubic-bezier(.2,.7,.2,1) both}
+.marque{margin-top:clamp(20px,4vh,40px);font-weight:900;font-stretch:125%;font-size:13px;letter-spacing:.5em;padding-left:.5em;color:var(--encre);text-decoration:none;animation-delay:.3s}
+h1{font:400 clamp(50px,min(8vw,11vh),112px)/.94 "Instrument Serif",serif;letter-spacing:-.015em;margin:clamp(18px,3vh,44px) 20px 0;animation-delay:.9s}
+h1 em{display:block;color:#8a5a12}
+.sous{margin:18px 24px 0;font-size:clamp(15px,1.5vw,18px);line-height:1.5;animation-delay:1.4s}
+.porte{margin-top:auto;padding:0 20px calc(26px + env(safe-area-inset-bottom));animation-delay:2.1s}
+.btn{display:inline-flex;align-items:center;gap:14px;background:var(--or);color:var(--encre);font-weight:700;font-size:17px;text-decoration:none;padding:19px 34px;border-radius:99px;box-shadow:0 14px 40px rgba(40,22,4,.38);transition:transform .25s,box-shadow .25s}
+.btn:hover,.btn:focus-visible{transform:translateY(-3px);box-shadow:0 20px 50px rgba(40,22,4,.48)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.note{margin-top:14px;color:#fff;font-size:13px;letter-spacing:.04em;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+@keyframes monter{from{transform:scale(1.55)}to{transform:scale(1)}}
+@keyframes venir{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@media (orientation:portrait){
+ .vue{top:auto;height:72%;transform-origin:50% 100%;-webkit-mask-image:linear-gradient(transparent,#000 30%);mask-image:linear-gradient(transparent,#000 30%)}
+}
+@media (orientation:landscape){
+ .vue{top:11%;-webkit-mask-image:linear-gradient(transparent,#000 24%);mask-image:linear-gradient(transparent,#000 24%)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<!-- Mesure d'audience sans cookie (Simple Analytics) -->
+<script async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
+</head>
+<body>
+<main class="scene">
+<img class="vue" src="/media/sommet-terrasse.jpg" alt="Une terrasse au-dessus de la mer, en haut d'un escalier" width="2400" height="1339" fetchpriority="high">
+<a class="marque" href="/">L'ESCALIER</a>
+<h1>Là-haut, <em>ça ouvre bientôt.</em></h1>
+<p class="sous">Le Discord des entrepreneurs de 18 à 30 ans.<br>À Montpellier. Gratuit.</p>
+<div class="porte">
+<a class="btn" href="https://discord.gg/2WepaSEGy4" rel="noopener">Monter avant les autres <span aria-hidden="true">↑</span></a>
+<p class="note">Entre maintenant, sois là à l'ouverture.</p>
+</div>
+</main>
+</body>
+</html>

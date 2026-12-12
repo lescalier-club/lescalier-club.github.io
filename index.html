@@ -537,7 +537,7 @@ footer a { font-weight: 500; }
 </head>
 <body>
 <a id="aller-sommet" class="evitement" href="#sommet">Aller au sommet</a>
-<header id="menu"><a class="logo" href="#depart" aria-label="L'Escalier, retour au départ"><svg viewBox="0 0 60 64" aria-hidden="true"><path d="M3 61 V52 H15 V40 H27 V28 H39 V16 H51" fill="none" stroke="var(--pierre)" stroke-width="5" stroke-linecap="square"/><g transform="translate(39.5 0) scale(1.15)" fill="var(--or)"><rect x="4" y="0" width="2" height="3"/><rect x="3" y="1" width="4" height="1"/><rect x="3" y="3" width="4" height="2"/><rect x="2" y="5" width="6" height="1"/><polygon points="3.6,6 6.4,6 7.4,12 2.6,12"/><rect x="2" y="12" width="6" height="2"/></g></svg><span>L’ESCALIER</span></a><nav aria-label="Pages du club"><a href="/le-club/">Le club</a><a href="/hype/">La hype</a><a href="/rejoindre/">Rejoindre</a><a href="/rendez-vous/">Les rendez-vous</a><a href="/questions/">Questions</a><a href="/fondateur/">Le fondateur</a><a href="/journal/">Le journal</a></nav></header>
+<header id="menu"><a class="logo" href="#depart" aria-label="L'Escalier, retour au départ"><svg viewBox="0 0 60 64" aria-hidden="true"><path d="M3 61 V52 H15 V40 H27 V28 H39 V16 H51" fill="none" stroke="var(--pierre)" stroke-width="5" stroke-linecap="square"/><g transform="translate(39.5 0) scale(1.15)" fill="var(--or)"><rect x="4" y="0" width="2" height="3"/><rect x="3" y="1" width="4" height="1"/><rect x="3" y="3" width="4" height="2"/><rect x="2" y="5" width="6" height="1"/><polygon points="3.6,6 6.4,6 7.4,12 2.6,12"/><rect x="2" y="12" width="6" height="2"/></g></svg><span>L’ESCALIER</span></a><nav aria-label="Pages du club"><a href="/le-club/">Le club</a><a href="/rejoindre/">Rejoindre</a><a href="/rendez-vous/">Les rendez-vous</a><a href="/questions/">Questions</a><a href="/fondateur/">Le fondateur</a><a href="/journal/">Le journal</a></nav></header>
 <canvas id="scene" aria-hidden="true"></canvas>
 <div id="altitude" aria-live="polite">0 m</div>
 <main id="montee">
@@ -548,7 +548,6 @@ footer a { font-weight: 500; }
     <p class="definition">Le club des entrepreneurs de 18 à 30 ans, à Montpellier. Ici, on regarde l’entrepreneur en entier : son corps, sa tête et son business.</p>
     <div class="actions">
       <a class="btn" href="#sommet">Je veux monter</a>
-      <a class="btn btn-hype" href="/hype/"><span class="hype-point"></span>Regarder la hype</a>
     </div>
   </div>
 </section>
@@ -622,7 +621,7 @@ footer a { font-weight: 500; }
     <h2>Comment on <em>monte</em></h2>
     <div class="formules">
       <div class="formule"><b>Le Discord, gratuit</b><ul><li>La communauté du club</li><li>Des entrepreneurs de ton âge à rencontrer</li><li>Des tickets offerts pour les Soirées</li></ul></div>
-      <div class="formule"><b>Les Soirées</b><ul><li>Tu prends ton ticket, à petit prix</li><li>Tu découvres ta marche qui bloque, en vrai</li><li>La première : le 14 janvier, à Montpellier (date à confirmer)</li></ul></div>
+      <div class="formule"><b>Les Soirées</b><ul><li>Tu prends ton ticket, à petit prix</li><li>Tu découvres ta marche qui bloque, en vrai</li><li>La première arrive bientôt, à Montpellier</li></ul></div>
       <div class="formule"><b>Les grands événements</b><ul><li>De gros événements d’entrepreneurs à Montpellier</li><li>Être là dès le début, c’est être aux premières loges</li><li>Toujours annoncés d’abord sur le Discord</li></ul></div>
       <div class="formule membre"><b>Le cercle</b><ul><li>Le noyau dur du club</li><li>Ceux qui grindent ensemble, toute l’année</li><li>Il ouvre après les grands événements</li></ul></div>
     </div>
@@ -633,11 +632,6 @@ footer a { font-weight: 500; }
   <div class="wrap">
     <span class="alt" style="color:var(--aube)">Le dernier étage <span class="lieu" style="color:var(--creme)">Le toit</span></span>
         <h2>Ta première marche, c’est <em style="color:var(--creme)">aujourd’hui</em>.</h2>
-    <div class="fondateurs" id="hype-compteur" aria-live="polite">
-      <p class="f-titre">La hype · 30 jours</p>
-      <p class="f-places"><b id="h-jour">Jour 1</b> sur 30</p>
-      <p class="f-compte"><span id="h-texte">Du 3 décembre au 1er janvier</span> · <a href="/hype/" style="color:var(--orange)">Suivre la hype →</a></p>
-    </div>
     <div class="actions">
       <a class="btn" id="lien-discord" href="#sommet">Rejoindre le Discord, gratuit</a>
     </div>
@@ -653,15 +647,11 @@ footer a { font-weight: 500; }
 </section>
 </main>
 
-<a class="hype-flottant" id="hype-flottant" href="/hype/" aria-label="La hype : regarder">
-  <span class="hype-point"></span><span class="hf-txt"><b>La hype</b> <span id="hf-jour">Jour 1/30</span></span><span class="hf-voir">Regarder ▶</span>
-</a>
-
 <footer>
   <div class="wrap">
     <span>L’Escalier · club d’entrepreneurs 18-30 ans · Montpellier, Hérault</span>
     <a href="mailto:lescalierclub1@gmail.com">lescalierclub1@gmail.com</a>
-    <span class="pied-pages"><a href="/le-club/">Le club</a> · <a href="/hype/">La hype</a> · <a href="/rejoindre/">Rejoindre</a> · <a href="/rendez-vous/">Les rendez-vous</a> · <a href="/questions/">Questions</a> · <a href="/fondateur/">Le fondateur</a> · <a href="/journal/">Le journal</a></span>
+    <span class="pied-pages"><a href="/le-club/">Le club</a> · <a href="/rejoindre/">Rejoindre</a> · <a href="/rendez-vous/">Les rendez-vous</a> · <a href="/questions/">Questions</a> · <a href="/fondateur/">Le fondateur</a> · <a href="/journal/">Le journal</a></span>
     <a id="lien-insta" href="#sommet">Suivre la montée sur Instagram</a>
   </div>
 </footer>
@@ -672,9 +662,6 @@ const LIENS = {
   discord: "https://discord.gg/2WepaSEGy4",
   instagram: "https://www.instagram.com/lescalier.club"
 };
-
-// La hype : Jour 1 = 03/12/2026, Jour 30 = 01/01/2027 (décision d'Adam du 04/12).
-const HYPE = { jour1: "2026-12-03T00:00:00+01:00", fin: "2027-01-01T00:00:00+01:00" };
 
 // Vidéo d'Adam : muette en boucle quand on la voit, « Écouter Adam » remet le son depuis le début
 (function videoAdam() {
@@ -690,23 +677,6 @@ const HYPE = { jour1: "2026-12-03T00:00:00+01:00", fin: "2027-01-01T00:00:00+01:
   });
   v.addEventListener('ended', () => { v.muted = true; v.loop = true; b.setAttribute('aria-pressed', 'false'); b.textContent = 'Réécouter Adam'; lire(); });
 })();
-(function hypeFlottant() {
-  const b = document.getElementById("hype-flottant"), t = document.getElementById("hf-jour"); if (!b || !t) return;
-  const jour = Math.floor((new Date() - new Date(HYPE.jour1)) / 86400000) + 1;
-  t.textContent = jour < 1 ? "dès le 3/12" : jour <= 30 ? `Jour ${jour}/30` : "Jour 30/30";
-  const sommet = document.getElementById("hype-compteur");
-  if (sommet && "IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(e => b.classList.toggle("cache", e.isIntersecting))).observe(sommet);
-})();
-(function hype() {
-  const j = document.getElementById("h-jour"), t = document.getElementById("h-texte"); if (!j || !t) return;
-  const jour = Math.floor((new Date() - new Date(HYPE.jour1)) / 86400000) + 1;
-  if (jour < 1) { j.textContent = "Jour 1"; t.textContent = "Ça commence le jeudi 3 décembre"; }
-  else if (jour <= 30) { j.textContent = `Jour ${jour}`; const r = 30 - jour; t.textContent = r === 0 ? "Dernier jour" : r === 1 ? "Plus qu’un jour" : `Plus que ${r} jours`; }
-  else { j.textContent = "Jour 30"; t.textContent = "La hype est terminée"; }
-})();
-
-
-
 (function liens() {
   const note = document.getElementById("lien-note");
   [["lien-discord", LIENS.discord], ["lien-insta", LIENS.instagram]].forEach(([id, url]) => {

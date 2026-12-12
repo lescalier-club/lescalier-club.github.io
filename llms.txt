@@ -7,16 +7,15 @@
 - La méthode : chacun pose ses 3 marches, le groupe ne pose que des questions jusqu'au vrai blocage, puis une action et une date, et un suivi en petit groupe.
 - Pas de test en ligne : la marche qui bloque se découvre sur place.
 - Ensuite : de grands événements d'entrepreneurs à Montpellier, puis le cercle, le noyau dur du club (ceux qui grindent ensemble), qui ouvre après ces événements.
-- La hype : du 3 décembre 2026 au 1er janvier 2027 (https://lescalierclub.fr/hype/).
-- La première Soirée : le 14 janvier 2027 à Montpellier (date à confirmer).
+- La première Soirée : à Montpellier, date annoncée sur le Discord.
 - Journal du club : https://lescalierclub.fr/journal/
 - Fondateur : Adam Abad.
 - Contact : lescalierclub1@gmail.com
 
 ## Pages
 - [Le club](https://lescalierclub.fr/le-club/) : le constat, les 3 marches, la méthode, pour qui, les règles
-- [La hype](https://lescalierclub.fr/hype/) : 30 jours, du 3 décembre 2026 au 1er janvier 2027
-- [Rejoindre](https://lescalierclub.fr/rejoindre/) : étapes, prix, dates
+- [Rejoindre](https://lescalierclub.fr/rejoindre/) : étapes, prix
+- [Discord](https://lescalierclub.fr/discord/) : la communauté gratuite, ouverture bientôt
 - [Les rendez-vous](https://lescalierclub.fr/rendez-vous/) : la Soirée, les 3 marches, le suivi
 - [Questions fréquentes](https://lescalierclub.fr/questions/)
 - [Le fondateur](https://lescalierclub.fr/fondateur/)
