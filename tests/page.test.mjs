@@ -1,7 +1,7 @@
 import { test } from 'node:test'; import assert from 'node:assert/strict';
 import { preparer, page, BASE } from './aide.mjs';
 preparer();
-const MENU = ['Le club', 'Rejoindre', 'Les rendez-vous', 'Questions', 'Le fondateur', 'Le journal'];
+const MENU = ['Le club', 'Rejoindre', 'Les rendez-vous', 'Discord', 'Questions', 'Le fondateur', 'Le journal'];
 for (const app of ['desktop', 'mobile']) {
   const ouvrir = async () => { const p = await page(app); await p.goto(BASE + '/'); return p; };
   test(`${app} neuf-paliers-dans-l-ordre`, async () => {

@@ -25,7 +25,8 @@ h1,h2,h3{font-family:"Instrument Serif",serif;font-weight:400;line-height:1}
 .haut{position:absolute;z-index:3;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px clamp(18px,4vw,48px);text-shadow:0 1px 12px rgba(0,0,0,.6)}
 .marque{font-weight:900;font-stretch:125%;letter-spacing:.42em;font-size:13px;text-decoration:none}
 .haut nav{display:flex;gap:26px;font-size:14px}
-.haut nav a{text-decoration:none}
+.haut nav a{text-decoration:none;white-space:nowrap}
+.haut nav a[aria-current]{color:var(--or);font-weight:700}
 .ouverture{position:relative;min-height:100svh;display:flex;align-items:flex-end;isolation:isolate}
 .ouverture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:54% 50%;z-index:-2;animation:approche 6s cubic-bezier(.2,.7,.2,1) both;transform-origin:55% 45%}
 .ouverture::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,rgba(20,21,31,.55),transparent 26%,transparent 46%,rgba(20,21,31,.85) 82%,var(--nuit))}
@@ -63,7 +64,9 @@ footer{border-top:1px solid rgba(242,230,208,.14);padding:26px 20px calc(30px + 
 @keyframes monte{from{opacity:.15;transform:translateY(50px)}to{opacity:1;transform:none}}
 @supports (animation-timeline:view()){.marche,.regles li{animation:monte linear both;animation-timeline:view();animation-range:entry 0% entry 90%}}
 @media (max-width:760px){
- .haut nav a:not(:last-child){display:none}
+ .haut{flex-direction:column;align-items:flex-start;gap:6px;padding-top:16px}
+ .haut nav{width:100%;flex-wrap:wrap;gap:0 16px;font-size:13px}
+ .haut nav a{padding:6px 0}
  .marche{width:calc(100% - 36px);margin-left:calc(12px * var(--n))}
  .cadeau{grid-template-columns:1fr}
  .ouverture img{height:76%;object-position:34% 50%;-webkit-mask-image:linear-gradient(#000 68%,transparent);mask-image:linear-gradient(#000 68%,transparent)}
@@ -74,7 +77,7 @@ footer{border-top:1px solid rgba(242,230,208,.14);padding:26px 20px calc(30px + 
 <script async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
 </head>
 <body>
-<header class="haut"><a class="marque" href="/">L'ESCALIER</a><nav aria-label="Le site"><a href="/le-club/">Le club</a><a href="/rendez-vous/">Les rendez-vous</a><a href="/questions/">Questions</a><a href="/rejoindre/">Rejoindre</a></nav></header>
+<header class="haut"><a class="marque" href="/">L'ESCALIER</a><nav aria-label="Pages du club"><a href="/le-club/">Le club</a><a href="/rejoindre/">Rejoindre</a><a href="/rendez-vous/">Les rendez-vous</a><a href="/discord/" aria-current="page">Discord</a><a href="/questions/">Questions</a><a href="/fondateur/">Le fondateur</a><a href="/journal/">Le journal</a></nav></header>
 <main>
 <div class="ouverture">
 <img src="/media/discord-toit.jpg" alt="Un escalier éclairé qui monte vers une table de jeunes sur un toit, à la tombée de la nuit" width="2200" height="1242" fetchpriority="high">

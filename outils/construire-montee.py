@@ -24,7 +24,7 @@ MENU = ('<a id="aller-sommet" class="evitement" href="#sommet">Aller au sommet</
         '<header id="menu"><a class="logo" href="#depart" aria-label="L\'Escalier, retour au départ">'
         '<svg viewBox="0 0 60 64" aria-hidden="true"><path d="M3 61 V52 H15 V40 H27 V28 H39 V16 H51" fill="none" stroke="var(--pierre)" stroke-width="5" stroke-linecap="square"/>'
         + ROI + '</svg><span>L’ESCALIER</span></a>'
-        '<nav aria-label="Pages du club"><a href="/le-club/">Le club</a><a href="/rejoindre/">Rejoindre</a><a href="/rendez-vous/">Les rendez-vous</a>'
+        '<nav aria-label="Pages du club"><a href="/le-club/">Le club</a><a href="/rejoindre/">Rejoindre</a><a href="/rendez-vous/">Les rendez-vous</a><a href="/discord/">Discord</a>'
         '<a href="/questions/">Questions</a><a href="/fondateur/">Le fondateur</a><a href="/journal/">Le journal</a></nav></header>\n'
         '<canvas id="scene" aria-hidden="true"></canvas>\n<div id="altitude" aria-live="polite">0 m</div>\n')
 
