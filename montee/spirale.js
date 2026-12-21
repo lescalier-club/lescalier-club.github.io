@@ -1,6 +1,6 @@
 // La géométrie de la montée : une spirale autour du patio. Fonctions pures, testées sous Node.
-export const CONFIG = { etages: 9, tours: 3.5, rayon: 11.2, hauteur: 30 };
-export const ALTITUDES = [0, 120, 180, 240, 360, 450, 540, 610, 658];
+export const CONFIG = { etages: 10, tours: 3.5, rayon: 11.2, hauteur: 30 };
+export const ALTITUDES = [0, 120, 180, 240, 360, 450, 540, 610, 640, 658];
 
 const borne = (t) => Math.min(1, Math.max(0, t));
 

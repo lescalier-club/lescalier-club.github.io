@@ -9,21 +9,21 @@ const attendre = (p, etage) => p.waitForFunction(e => document.querySelector('.p
 
 test('monter-jusqu-au-sommet', async () => {
   const p = await page(); await p.goto(BASE + '/'); await pret(p);
-  await bas(p); await attendre(p, '8');
-  assert.equal(await actif(p), '8');
+  await bas(p); await attendre(p, '9');
+  assert.equal(await actif(p), '9');
   await p.waitForFunction(() => document.getElementById('altitude').innerText.trim() === '658 m', null, { timeout: 8000 });
 });
 
 test('redescendre-revient-au-palier-0', async () => {
   const p = await page(); await p.goto(BASE + '/'); await pret(p);
-  await bas(p); await attendre(p, '8');
+  await bas(p); await attendre(p, '9');
   await p.evaluate(() => scrollTo(0, 0)); await attendre(p, '0');
   await p.waitForFunction(() => document.getElementById('altitude').innerText.trim() === '0 m', null, { timeout: 8000 });
 });
 
 test('ancre-sommet', async () => {
   const p = await page(); await p.goto(BASE + '/#sommet'); await pret(p);
-  await attendre(p, '8');
+  await attendre(p, '9');
 });
 
 test('redimensionner-garde-le-palier', async () => {

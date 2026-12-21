@@ -502,6 +502,8 @@ footer a { font-weight: 500; }
 .formule ul { margin: 0; padding-left: 18px; font-size: var(--t-s); line-height: 1.5; }
 .formule.membre { background: rgba(244,194,71,.18); border-color: rgba(184,134,43,.5); }
 @media (max-width: 760px) { .formules { grid-template-columns: 1fr; } }
+.rassure { margin: 18px 0 0; font-size: var(--t-s); }
+.rassure a { color: inherit; text-decoration: underline; text-underline-offset: 3px; display: inline-block; padding-block: 6px; }
 .sommet .secondaire { margin-top: 28px; font-size: var(--t-s); color: var(--pierre); }
 .sommet .secondaire a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .inscription { margin: 28px auto 0; padding: clamp(20px, 4vw, 32px); background: var(--nuit); border-radius: 16px; max-width: 520px; color: var(--creme); text-align: left; }
@@ -547,8 +549,9 @@ footer a { font-weight: 500; }
     <h1>On monte <em>ensemble</em>.</h1>
     <p class="definition">Le club des entrepreneurs de 18 à 30 ans, à Montpellier. Ici, on regarde l’entrepreneur en entier : son corps, sa tête et son business.</p>
     <div class="actions">
-      <a class="btn" href="/discord/">Découvrir le Discord ↑</a>
+      <a class="btn" href="https://discord.gg/2WepaSEGy4" target="_blank" rel="noopener">Rejoindre le Discord, gratuit</a>
     </div>
+    <p class="rassure">Gratuit, et tu pars quand tu veux. <a href="/discord/">Ce qu’il y a dedans →</a></p>
   </div>
 </section>
 
@@ -565,6 +568,7 @@ footer a { font-weight: 500; }
         <p class="citation">« Personne ne devrait monter <em>seul</em>. »</p>
         <p class="lead">Ce qui m’a fait avancer, ce sont les bonnes personnes autour de moi. Tout le monde n’a pas cette chance. Alors j’ai créé le club où on monte ensemble.</p>
         <div class="signature"><span class="trait"></span>Adam Abad, fondateur</div>
+        <p class="rassure"><a href="/fondateur/">Mon histoire →</a></p>
       </div>
     </div>
   </div>
@@ -628,7 +632,23 @@ footer a { font-weight: 500; }
   </div>
 </section>
 
-<section class="sommet palier" data-etage="8" id="sommet">
+<section class="manifeste band palier" data-etage="8" id="questions">
+  <div class="wrap">
+    <span class="alt">640 m <span class="lieu">Avant le toit</span></span>
+    <h2>Ce que tu te <em>demandes</em></h2>
+    <div class="faq">
+      <details><summary>Je débute, c’est pour moi ?</summary><p>Oui, si tu as entre 18 et 30 ans et un projet sur lequel tu bosses déjà, même petit : une idée en cours, un premier client, une activité à côté des cours. Il n’y a pas de chiffre d’affaires minimum.</p></details>
+      <details><summary>Je ne connais personne. Je peux venir seul ?</summary><p>Oui. Le club existe pour ça : personne ne devrait monter seul. Tu peux déjà faire connaissance sur le Discord avant ta première Soirée.</p></details>
+      <details><summary>Combien ça coûte ?</summary><p>Le Discord est gratuit. La Soirée demande un ticket à petit prix, annoncé à l’avance, et certains tickets sont offerts sur le Discord.</p></details>
+      <details><summary>On va me vendre une formation ?</summary><p>Non. Adam n’est pas coach et ne vend pas de cours. Il réunit les entrepreneurs, trouve les intervenants qui connaissent chaque marche, et te présente aux personnes qui peuvent t’aider.</p></details>
+      <details><summary>Et si je parle de mes chiffres ?</summary><p>Ils restent dans le club. Ce qui se dit ici reste ici.</p></details>
+      <details><summary>Je ne suis pas à Montpellier.</summary><p>Le Discord est pour toi, où que tu sois en France. Les Soirées, elles, se passent à Montpellier.</p></details>
+    </div>
+    <p class="rassure">Une autre question ? Écris « escalier » à <a href="https://www.instagram.com/lescalier.club" target="_blank" rel="noopener">@lescalier.club</a> sur Instagram. <a href="/questions/">Toutes les questions →</a></p>
+  </div>
+</section>
+
+<section class="sommet palier" data-etage="9" id="sommet">
   <div class="wrap">
     <span class="alt" style="color:var(--aube)">Le dernier étage <span class="lieu" style="color:var(--creme)">Le toit</span></span>
         <h2>Ta première marche, c’est <em style="color:var(--creme)">aujourd’hui</em>.</h2>
@@ -651,7 +671,7 @@ footer a { font-weight: 500; }
   <div class="wrap">
     <span>L’Escalier · club d’entrepreneurs 18-30 ans · Montpellier, Hérault</span>
     <a href="mailto:lescalierclub1@gmail.com">lescalierclub1@gmail.com</a>
-    <span class="pied-pages"><a href="/le-club/">Le club</a> · <a href="/rejoindre/">Rejoindre</a> · <a href="/rendez-vous/">Les rendez-vous</a><a href="/discord/">Discord</a> · <a href="/questions/">Questions</a> · <a href="/fondateur/">Le fondateur</a> · <a href="/journal/">Le journal</a></span>
+    <span class="pied-pages"><a href="/le-club/">Le club</a> · <a href="/rejoindre/">Rejoindre</a> · <a href="/rendez-vous/">Les rendez-vous</a> · <a href="/discord/">Discord</a> · <a href="/questions/">Questions</a> · <a href="/fondateur/">Le fondateur</a> · <a href="/journal/">Le journal</a></span>
     <a id="lien-insta" href="#sommet">Suivre la montée sur Instagram</a>
   </div>
 </footer>

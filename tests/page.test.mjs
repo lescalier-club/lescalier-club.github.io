@@ -4,9 +4,9 @@ preparer();
 const MENU = ['Le club', 'Rejoindre', 'Les rendez-vous', 'Discord', 'Questions', 'Le fondateur', 'Le journal'];
 for (const app of ['desktop', 'mobile']) {
   const ouvrir = async () => { const p = await page(app); await p.goto(BASE + '/'); return p; };
-  test(`${app} neuf-paliers-dans-l-ordre`, async () => {
+  test(`${app} dix-paliers-dans-l-ordre`, async () => {
     const p = await ouvrir();
-    assert.deepEqual(await p.locator('.palier').evaluateAll(e => e.map(x => x.dataset.etage)), ['0','1','2','3','4','5','6','7','8']);
+    assert.deepEqual(await p.locator('.palier').evaluateAll(e => e.map(x => x.dataset.etage)), ['0','1','2','3','4','5','6','7','8','9']);
     assert.match(await p.locator('#depart h1').innerText(), /On monte/);
   });
   // Vision du 21/11 (Adam) : le Discord devient gratuit, plus aucun prix ni « fondateur » sur l'accueil, ni hype ni date
