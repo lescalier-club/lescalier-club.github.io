@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://queue.simpleanalyticscdn.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests; script-src 'self' https://scripts.simpleanalyticscdn.com; connect-src https://queue.simpleanalyticscdn.com">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10161e">
+<title>L'Escalier · Édition 01 · 3 juillet 2027 à Montpellier</title>
+<meta name="description" content="Samedi 3 juillet 2027 à Montpellier : 150 jeunes entrepreneurs réunis pour une journée. Entre sur la liste, c'est gratuit.">
+<link rel="canonical" href="https://lescalierclub.fr/edition-01/">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="L'Escalier">
+<meta property="og:url" content="https://lescalierclub.fr/edition-01/"><meta property="og:title" content="L'Escalier · Édition 01"><meta property="og:description" content="Samedi 3 juillet 2027 à Montpellier : 150 jeunes entrepreneurs réunis pour une journée. Entre sur la liste, c'est gratuit.">
+<meta property="og:image" content="https://lescalierclub.fr/media/sommet-terrasse.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/media/icone-or.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--nuit:#10161e;--marbre:#F2EBDD;--pierre:#2A231C;--doux:#6A5D4E;--or:#F4C247;--bronze:#8A5A12;--creme:#F6F3EC;--bord:clamp(20px,5vw,72px)}
+html{scroll-behavior:smooth}
+body{font:400 17px/1.55 "DM Sans",system-ui,sans-serif;background:var(--marbre);color:var(--pierre);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}a:focus-visible{outline:3px solid var(--or);outline-offset:4px;border-radius:12px}
+h1,h2{font-family:"Instrument Serif",serif;font-weight:400;letter-spacing:-.015em;line-height:.98;text-wrap:balance}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;color:var(--creme);isolation:isolate;padding:calc(20px + env(safe-area-inset-top)) var(--bord) 44px}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:56% 50%;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,rgba(10,14,20,.55),rgba(10,14,20,.12) 28%,rgba(10,14,20,.55) 58%,rgba(10,14,20,.92))}
+.haut{display:flex;justify-content:space-between;align-items:center;font:500 14px "Outfit",sans-serif}
+.haut a{text-decoration:none;padding:10px 0}.marque{font-weight:600;letter-spacing:.3em}
+.jours{font:500 17px "Outfit",sans-serif;margin-top:20px}
+h1{font-size:clamp(60px,12.5vw,168px);line-height:.88;margin-top:8px}h1 em{color:var(--or)}
+.hero p.intro{max-width:36ch;margin-top:10px;font-size:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;margin-top:24px;padding:0 30px;border-radius:99px;background:var(--or);color:var(--pierre);font:600 17px "Outfit",sans-serif;text-decoration:none;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.sous{margin-top:12px;font-size:14px;opacity:.8}
+section{max-width:1240px;margin:0 auto;padding:clamp(72px,10vw,136px) var(--bord) 0}
+h2{font-size:clamp(42px,6vw,80px);max-width:15ch}
+.chapo{margin-top:18px;max-width:52ch;color:var(--doux)}
+.marches{list-style:none;display:grid;grid-template-columns:repeat(7,1fr);align-items:end;margin-top:clamp(20px,4vw,48px)}
+.marches li{height:calc(118px + var(--n)*clamp(28px,4.4vw,46px));display:flex;flex-direction:column;justify-content:space-between;padding:16px 14px}
+.fait{background:var(--or)}.fait+.fait{border-left:1px solid rgba(42,35,28,.18)}
+.avenir{border:1.5px dashed rgba(42,35,28,.35);border-bottom:0;border-right:0;color:var(--doux)}.avenir:last-child{border-right:1.5px dashed rgba(42,35,28,.35)}
+.marches span{font:400 clamp(20px,2.1vw,30px)/1.05 "Instrument Serif",serif}.marches small{font-size:14px}
+.trois{display:grid;grid-template-columns:repeat(3,1fr);gap:0 48px;margin-top:48px}
+.trois div{border-top:2px solid var(--pierre);padding-top:18px}
+.trois h3{font:400 34px/1 "Instrument Serif",serif}.trois p{margin-top:10px;color:var(--doux)}
+.liste{margin-top:clamp(80px,11vw,150px);max-width:none;background:var(--nuit);color:var(--creme);padding-bottom:clamp(72px,10vw,120px)}
+.liste>div{max-width:1096px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:40px 80px;align-items:start}
+.liste ul{list-style:none}.liste li{padding:18px 0;border-bottom:1px solid rgba(246,243,236,.18)}.liste li b{display:block;font:500 18px "Outfit",sans-serif}.liste li span{color:rgba(246,243,236,.72)}
+footer{background:var(--nuit);color:rgba(246,243,236,.65);padding:0 var(--bord) calc(32px + env(safe-area-inset-bottom));font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px}
+footer a{padding:6px 0}
+@media (max-width:760px){
+ .hero>img{object-position:58% 50%}
+ .marches{margin-inline:calc(var(--bord) * -1 + 12px)}
+ .marches li{height:calc(150px + var(--n)*24px);padding:12px 0;align-items:center}
+ .marches li span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:23px;white-space:nowrap}.marches small{display:none}
+ .trois{grid-template-columns:1fr;gap:32px}.liste>div{grid-template-columns:1fr}
+ .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+<img src="/media/sommet-terrasse.jpg" alt="" fetchpriority="high">
+<div class="haut"><a class="marque" href="/">L'ESCALIER</a><a href="/discord/">Le Discord</a></div>
+<div>
+<h1>L'Escalier<br><em>Édition 01</em></h1>
+<p class="jours" id="jours">Samedi 3 juillet 2027 · Montpellier</p>
+<p class="intro">150 entrepreneurs de 18 à 30 ans, réunis une journée à Montpellier. Aujourd'hui, on construit. Tu peux tout voir se monter.</p>
+<a class="btn" href="https://discord.gg/2WepaSEGy4" rel="noopener">Entrer sur la liste</a>
+<p class="sous">C'est gratuit, et ça se passe sur le Discord du club.</p>
+</div>
+</header>
+<main>
+<section aria-labelledby="ou">
+<h2 id="ou">Trois marches posées. Quatre à monter.</h2>
+<p class="chapo">Le lieu et les invités seront annoncés ici quand ils seront signés, pas avant.</p>
+<ol class="marches"><li class="fait" style="--n:1"><span>La date</span><small>décidé</small></li><li class="fait" style="--n:2"><span>La ville</span><small>décidé</small></li><li class="fait" style="--n:3"><span>Le nom</span><small>décidé</small></li><li class="avenir" style="--n:4"><span>Le lieu</span><small>à venir</small></li><li class="avenir" style="--n:5"><span>Les invités</span><small>à venir</small></li><li class="avenir" style="--n:6"><span>Le programme</span><small>à venir</small></li><li class="avenir" style="--n:7"><span>Les billets</span><small>à venir</small></li></ol>
+</section>
+<section aria-labelledby="quoi">
+<h2 id="quoi">Tu bosses seul derrière ton écran&nbsp;?</h2>
+<p class="chapo">Freelance, créateur, e-commerce, IA, agence&nbsp;: autour de toi, peu de gens comprennent ce que tu fais. Ce jour-là, toute la salle comprend. On travaille sur ce qui fait avancer un entrepreneur.</p>
+<div class="trois"><div><h3>Le corps</h3><p>L'énergie, le sport, le sommeil. Ce qui te fait tenir dans la durée.</p></div><div><h3>La tête</h3><p>Le doute, la discipline, les décisions que tu repousses.</p></div><div><h3>Le business</h3><p>Trouver des clients, vendre, et parler à des gens qui l'ont déjà fait.</p></div></div>
+</section>
+<section class="liste" aria-labelledby="liste"><div>
+<div><h2 id="liste">Sois là avant tout le monde.</h2><a class="btn" href="https://discord.gg/2WepaSEGy4" rel="noopener">Entrer sur la liste</a><p class="sous">Gratuit. Tu peux partir quand tu veux.</p></div>
+<ul><li><b>Les billets sortent là en premier</b><span>Tu es prévenu avant l'annonce sur les réseaux.</span></li><li><b>Tu suis la construction</b><span>Le lieu, les invités, les galères, au fur et à mesure.</span></li><li><b>Tu arrives en connaissant du monde</b><span>Tu parles avec les autres bien avant le 3&nbsp;juillet.</span></li></ul>
+</div></section>
+</main>
+<footer><span>Image d'ambiance, le lieu n'est pas encore choisi.</span><a href="/">Le site du club</a><a href="https://www.instagram.com/lescalier.club/">Instagram</a><a href="mailto:lescalierclub1@gmail.com">Contact</a></footer>
+<script src="/edition-01/jours.js"></script>
+<script async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
+</body>
+</html>
