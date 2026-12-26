@@ -25,7 +25,7 @@ p{text-wrap:pretty}.uni{white-space:nowrap}
 nav{display:flex;gap:6px;font-size:16px;font-weight:500;color:var(--encre)}nav a{text-decoration:none;padding:10px 14px;border-radius:12px;transition:background .2s}nav a:hover{background:rgba(255,255,255,.75)}
 
 /* Haut de page : la photo en grand, le verre posé sur les feuilles */
-.hero{position:relative;margin:12px;height:calc(100svh - 24px);min-height:680px;max-height:980px;border-radius:34px;overflow:hidden;isolation:isolate}
+.hero{position:relative;margin:12px;height:calc(100vh - 24px);height:calc(100svh - 24px);min-height:680px;max-height:980px;border-radius:34px;overflow:hidden;isolation:isolate}
 .scene,.scene picture{position:absolute;inset:0;z-index:-1}.scene{z-index:0}
 .scene img{width:100%;height:100%;object-fit:cover;object-position:30% 50%}
 .hero .large{height:100%;display:flex;justify-content:flex-end;align-items:center;padding-top:76px}
@@ -116,8 +116,8 @@ footer{padding:40px 0 calc(44px + env(safe-area-inset-bottom));font-size:16px}fo
  .hero{margin:0;height:auto;max-height:none;min-height:0;border-radius:0;overflow:visible}
  .hero .large{display:block;width:auto;padding:0 12px}
  .scene{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:end;position:static;padding:36px 0 0;--g:0px}
- .scene picture{inset:0 0 auto;height:min(100svh,136vw);-webkit-mask:linear-gradient(#000 78%,#0000);mask:linear-gradient(#000 78%,#0000)}.scene img{object-position:20% 0}
- .dit{width:auto;margin-top:0;padding:24px 20px 16px;border-radius:28px}.hero .large{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:calc(100svh - 12px) auto}.dit{align-self:end}
+ .scene picture{inset:0 0 auto;height:min(100vh,136vw);height:min(100svh,136vw);-webkit-mask:linear-gradient(#000 78%,#0000);mask:linear-gradient(#000 78%,#0000)}.scene img{object-position:20% 0}
+ .dit{width:auto;margin-top:0;padding:24px 20px 16px;border-radius:28px}.hero .large{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:calc(100vh - 12px) auto;grid-template-rows:calc(100svh - 12px) auto}.dit{align-self:end}
  h1{font-size:min(16.4vw,100px)}.dit p{margin-top:14px;font-size:17px;line-height:1.42}.dit .btn{margin-top:18px}.dit .petit{margin-top:10px}
  .pose{position:static;width:auto;padding:12px 11px 13px;border-radius:18px;min-height:88px}.pose small{font-size:13px}.pose small span{display:none}.pose b{font-size:15.5px}.p2{margin-bottom:22px}.p3{margin-bottom:44px}
  .roi{left:auto;right:26px;top:auto;bottom:auto;display:none}.scene figcaption{position:static;grid-column:1/-1;color:var(--texte);text-shadow:none;margin:2px 4px 0;font-size:14px}

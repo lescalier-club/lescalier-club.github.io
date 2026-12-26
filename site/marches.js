@@ -1,11 +1,10 @@
 // L'ouverture : trois marches qui s'ouvrent l'une après l'autre pendant qu'on descend.
 const section = document.querySelector('.ouverture'), plateau = section?.querySelector('.plateau');
 const marches = section ? [...section.querySelectorAll('.marche')] : [];
-const calme = matchMedia('(prefers-reduced-motion: reduce)'), tel = matchMedia('(max-width: 900px)');
+const calme = matchMedia('(prefers-reduced-motion: reduce)'), tel = matchMedia('(max-width: 900px), (max-height: 520px)'); // téléphone : pas d'animation, tout défile normalement
 // [gauche, largeur, hauteur] en % du plateau : au repos, puis en attente pendant qu'une autre marche est ouverte
 const POSES = {
   ordi: { repos: [[0, 33.1, 36], [33.45, 33.1, 54], [66.9, 33.1, 76]], attente: [[0, 33.1, 36], [73, 13.2, 25], [86.8, 13.2, 38]] },
-  tel: { repos: [[0, 32.8, 25], [33.6, 32.8, 33], [67.2, 32.8, 41]], attente: [[0, 32.8, 25], [46, 26.4, 13], [73.6, 26.4, 20]] },
 };
 const entre = (t, a, b) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
 const mele = (a, b, t) => a + (b - a) * t;
@@ -13,9 +12,9 @@ const DEBUTS = [.08, 1.25, 2.42], DUREE = .75;
 let prevu = false;
 function dessiner() {
   prevu = false;
-  if (calme.matches) { marches.forEach(m => m.removeAttribute('style')); return; }
+  if (calme.matches || tel.matches) { plateau.removeAttribute('style'); marches.forEach(m => m.removeAttribute('style')); return; }
   const r = section.getBoundingClientRect(); if (r.bottom < 0) return;
-  const t = Math.max(0, -r.top) / plateau.offsetHeight, P = tel.matches ? POSES.tel : POSES.ordi, depart = entre(t, DEBUTS[0], DEBUTS[0] + DUREE);
+  const t = Math.max(0, -r.top) / plateau.offsetHeight, P = POSES.ordi, depart = entre(t, DEBUTS[0], DEBUTS[0] + DUREE);
   plateau.style.setProperty('--depart', depart);
   marches.forEach((m, i) => {
     const e = entre(t, DEBUTS[i], DEBUTS[i] + DUREE), [g, l, h] = P.repos[i].map((v, k) => mele(mele(v, P.attente[i][k], depart), k ? 100 : 0, e));
@@ -26,7 +25,7 @@ function dessiner() {
 }
 const demander = () => { if (!prevu) { prevu = true; requestAnimationFrame(dessiner); } };
 if (section) {
-  addEventListener('scroll', demander, { passive: true }); addEventListener('resize', demander); calme.addEventListener('change', demander);
-  marches.forEach((m, i) => m.addEventListener('click', () => scrollTo({ top: section.offsetTop + (DEBUTS[i] + DUREE + .12) * plateau.offsetHeight, behavior: calme.matches ? 'auto' : 'smooth' })));
+  addEventListener('scroll', demander, { passive: true }); addEventListener('resize', demander); [calme, tel].forEach(q => q.addEventListener?.('change', demander));
+  marches.forEach((m, i) => m.addEventListener('click', () => !tel.matches && scrollTo({ top: section.offsetTop + (DEBUTS[i] + DUREE + .12) * plateau.offsetHeight, behavior: calme.matches ? 'auto' : 'smooth' })));
   dessiner();
 }
