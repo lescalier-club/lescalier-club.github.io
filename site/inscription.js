@@ -32,7 +32,7 @@ async function envoyer() {
       body: JSON.stringify({ prenom: f.prenom.value, contact: f.mail.value, projet: `Il me manque : ${f.manque.value}`, marche, accord: $('accord').checked, site_web: f.site_web.value }) });
     if (!r.ok) throw new Error(r.status);
     $('merci-prenom').textContent = `, ${f.prenom.value}`;
-    $('merci-texte').textContent = `Tu seras prévenu avant tout le monde à l'ouverture des billets. En attendant, je cherche ce qu'il te manque : ${f.manque.value}. La liste arrive le dimanche.`;
+    $('merci-texte').textContent = `Tu seras prévenu avant tout le monde à l'ouverture des billets. En attendant, je cherche ce qu'il te manque : ${f.manque.value}. La liste arrive le dimanche.`;
     form.hidden = $('intro').hidden = true; $('merci').hidden = false; $('collant').hidden = true;
     $('titre-form').textContent = 'Rendez-vous le 3 juillet'; $('merci').focus({ preventScroll: true }); $('inscription').scrollIntoView();
   } catch (e) {
@@ -50,7 +50,7 @@ $('retour').addEventListener('click', () => montrer(n - 1));
 form.querySelector('.idees').addEventListener('click', e => { if (e.target.matches('button')) { $('manque').value = e.target.textContent; montrer(1); } });
 
 $('partager').addEventListener('click', async () => {
-  const d = { text: 'Le 3 juillet, 150 jeunes qui montent leur business se retrouvent à Montpellier. On y va ?', url: 'https://lescalierclub.fr/?v=pote' };
+  const d = { text: 'Le 3 juillet, 150 jeunes qui montent leur business se retrouvent à Montpellier. On y va ?', url: 'https://lescalierclub.fr/?v=pote' };
   if (navigator.share) { try { await navigator.share(d); return; } catch (e) { if (e.name === 'AbortError') return; } }
   try { await navigator.clipboard.writeText(`${d.text} ${d.url}`); $('copie').textContent = 'Message copié, tu peux le coller où tu veux.'; }
   catch { $('copie').textContent = d.url; }
