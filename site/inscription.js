@@ -36,7 +36,7 @@ async function envoyer() {
     form.hidden = $('intro').hidden = true; $('merci').hidden = false; $('collant').hidden = true;
     $('titre-form').textContent = 'Rendez-vous le 3 juillet'; $('merci').focus({ preventScroll: true }); $('inscription').scrollIntoView();
   } catch (e) {
-    $('erreur').textContent = e.message === '429' ? 'Attends 30 secondes, puis réessaie.' : "Ça n'est pas parti. Réessaie, ou écris-moi à lescalierclub1@gmail.com.";
+    $('erreur').textContent = e.message === '429' ? 'Attends 30 secondes, puis réessaie.' : "Ce n'est pas parti. Réessaie, ou écris-moi à lescalierclub1@gmail.com.";
     $('suite').textContent = "M'inscrire";
   } finally { envoi = false; $('suite').disabled = false; }
 }
