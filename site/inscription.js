@@ -26,9 +26,10 @@ function valide() {
 async function envoyer() {
   const f = form.elements, vient = (new URLSearchParams(location.search).get('v') || '').replace(/[^\w-]/g, '').slice(0, 30);
   const marche = [`Sait faire : ${f.sais.value}`, `Ville : ${f.ville.value}`, `Vidéo : ${$('video').checked ? 'oui' : 'non'}`, vient && `Vient de : ${vient}`].filter(Boolean).join(' · ');
+  const arret = new AbortController(), minuteur = setTimeout(() => arret.abort(), 20000); // pas AbortSignal.timeout : inconnu avant iOS 16
   envoi = true; $('suite').disabled = true; $('suite').textContent = 'Envoi…';
   try {
-    const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(20000),
+    const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: arret.signal,
       body: JSON.stringify({ prenom: f.prenom.value, contact: f.mail.value, projet: `Il me manque : ${f.manque.value}`, marche, accord: $('accord').checked, site_web: f.site_web.value }) });
     if (!r.ok) throw new Error(r.status);
     $('merci-prenom').textContent = `, ${f.prenom.value}`;
@@ -38,7 +39,7 @@ async function envoyer() {
   } catch (e) {
     $('erreur').textContent = e.message === '429' ? 'Attends 30 secondes, puis réessaie.' : "Ce n'est pas parti. Réessaie, ou écris-moi à lescalierclub1@gmail.com.";
     $('suite').textContent = "M'inscrire";
-  } finally { envoi = false; $('suite').disabled = false; }
+  } finally { clearTimeout(minuteur); envoi = false; $('suite').disabled = false; }
 }
 
 form.addEventListener('submit', e => {

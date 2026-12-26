@@ -23,6 +23,8 @@ for (const app of ['desktop', 'mobile']) {
     await p.fill('#mail', 'test@example.com'); await p.check('#accord'); await p.click('#suite');
     await p.waitForFunction(() => /pas parti/.test(document.getElementById('erreur').textContent)); assert.ok(await p.isVisible('#formulaire'));
     await p.click('#retour'); assert.equal(await p.inputValue('#ville'), 'Nîmes'); });
+  test(`${app} vieil-iphone`, async () => { const p = await ouvrir(); await p.evaluate(() => { delete AbortSignal.timeout; });
+    await remplir(p); await p.check('#accord'); await p.click('#suite'); await p.waitForSelector('#merci:visible', { timeout: 5000 }); assert.equal(p.envois.length, 1); });
   test(`${app} pas-de-debordement`, async () => { const p = await ouvrir();
     assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     const b = await p.locator('#principal').boundingBox(); assert.ok(b.y + b.height <= p.viewportSize().height, 'bouton sous la ligne de flottaison'); });
