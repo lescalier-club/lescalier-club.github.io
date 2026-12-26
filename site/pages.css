@@ -107,7 +107,8 @@ footer .large{grid-template-columns:auto minmax(0,1fr) minmax(0,1.5fr);align-ite
 .s-lieu{flex-direction:column-reverse;justify-content:flex-start;gap:14px}.encart{width:62%;margin:0 0 0 auto;border-width:4px;border-radius:20px}
 .noms{grid-template-columns:repeat(3,1fr);gap:7px;margin-top:30px}.noms li,.noms li:nth-child(n){height:150px;border-radius:18px;padding:12px}.noms li:nth-child(3n+2){height:172px}.noms li:nth-child(3n){height:194px}.noms small{font-size:14px}.noms b{font-size:20px}.reste{grid-template-columns:1fr 1fr;gap:20px 16px}.reste dd{font-size:18px}
 #billet .jour{margin:34px 0 20px}.dedans li{font-size:16px;padding:7px 12px 8px}.talon b{font-size:46px}.talon .apres b{font-size:36px}.vaut .large,.tri{grid-template-columns:1fr}.vaut .large{gap:22px}.fort+p{font-size:17px}.tri>div{padding:24px 22px}.tri li{font-size:17px}}
-@media (max-width:900px) and (max-height:700px){.encart{display:none}}
+@media (max-width:900px) and (max-height:700px){.encart{width:52%;aspect-ratio:4/3;object-fit:cover;object-position:50% 70%}.s-lieu{gap:10px}}
+@media (max-width:900px) and (max-height:600px){.encart{width:44%}.s-lieu .recit p{display:none}}
 sup{font-size:.65em;line-height:0}
 
 /* La grande conférence */
