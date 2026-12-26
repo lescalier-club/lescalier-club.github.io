@@ -121,3 +121,6 @@ sup{font-size:.65em;line-height:0}
 @media (max-width:900px){.marche.mental img{object-position:50% 60%}.marche.business img{object-position:20% 50%}.s-fete{background-size:auto 135%;background-position:66% 100%}}
 .sc1{background-image:url(ateliers.jpg);background-position:50% 40%}
 @media (max-width:900px){.sc1{background-size:auto 135%;background-position:52% 100%}}
+/* Logo « la main tendue » (26/12) */
+.logo{gap:11px}.logo .embleme{width:auto;height:42px}.logo .nom-logo{width:auto;height:15px}.roi,.plateau .roi{display:none}
+@media (max-width:900px){.logo{gap:9px}.logo .embleme{height:38px}.logo .nom-logo{height:13px}}
