@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="fr" class="avec-3d">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://queue.simpleanalyticscdn.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://scripts.simpleanalyticscdn.com; worker-src 'self' blob:; connect-src 'self' blob: data: https://147-93-53-37.sslip.io https://queue.simpleanalyticscdn.com">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>L'Escalier · Club d'entrepreneurs 18-30 ans à Montpellier</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Club d'entrepreneurs de 18 à 30 ans à Montpellier. Un entrepreneur, c'est un corps, une tête et un business : on trouve la marche qui te bloque, en vrai, et on la monte ensemble.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,500;62..125,700;62..125,900&family=Instrument+Serif:ital@0;1&family=Herr+Von+Muellerhoff&display=swap">
+<link rel="canonical" href="https://lescalierclub.fr/">
+<script>/* Mise en page 3D dès la première image (l'image d'attente sert de décor pendant le téléchargement) */(()=>{try{if('WebGL2RenderingContext' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('scene-prete')}catch(e){}})()</script>
+<script type="importmap">{"imports":{"three":"/vendor/three.module.min.js","three/addons/":"/vendor/addons/"}}</script>
+<!-- La 3D : on lance tous les téléchargements dès la première ligne (avant : en cascade, ~8 s) -->
+<link rel="preload" href="/montee/modeles/attente-ordi.webp" as="image" media="(min-width: 768px)" fetchpriority="high">
+<link rel="preload" href="/montee/modeles/attente-tel.webp" as="image" media="(max-width: 767.98px)" fetchpriority="high">
+<link rel="preload" href="/montee/modeles/patio-ordi.glb" as="fetch" crossorigin media="(min-width: 768px)">
+<link rel="preload" href="/montee/modeles/patio-leger.glb" as="fetch" crossorigin media="(max-width: 767.98px)">
+<link rel="preload" href="/montee/modeles/ciel-soir-1k.hdr" as="fetch" crossorigin>
+<link rel="modulepreload" href="/montee/montee.js">
+<link rel="modulepreload" href="/montee/scene.js">
+<link rel="modulepreload" href="/montee/spirale.js">
+<link rel="modulepreload" href="/vendor/three.module.min.js">
+<link rel="modulepreload" href="/vendor/addons/loaders/GLTFLoader.js">
+<link rel="modulepreload" href="/vendor/addons/loaders/DRACOLoader.js">
+<link rel="modulepreload" href="/vendor/addons/loaders/RGBELoader.js">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="L'Escalier">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://lescalierclub.fr/#club",
+   "name": "L'Escalier",
+   "url": "https://lescalierclub.fr/",
+   "logo": "https://lescalierclub.fr/media/icone-or.png",
+   "image": "https://lescalierclub.fr/media/partage-or.png",
+   "description": "L'Escalier est un club d'entrepreneurs de 18 à 30 ans à Montpellier (Hérault), fondé en octobre 2026 par Adam Abad. Le club regarde l'entrepreneur en entier : son corps, sa tête et son business. La communauté vit sur Discord, gratuitement, et on se retrouve en vrai lors de Soirées payantes à petit prix.",
+   "foundingDate": "2026-10",
+   "founder": {
+    "@id": "https://lescalierclub.fr/fondateur/#adam"
+   },
+   "areaServed": [
+    {
+     "@type": "City",
+     "name": "Montpellier"
+    },
+    {
+     "@type": "AdministrativeArea",
+     "name": "Hérault"
+    }
+   ],
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Montpellier",
+    "addressRegion": "Occitanie",
+    "addressCountry": "FR"
+   },
+   "knowsAbout": [
+    "entrepreneuriat",
+    "jeunes entrepreneurs",
+    "réseau d'entrepreneurs",
+    "deep work"
+   ],
+   "email": "lescalierclub1@gmail.com",
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "candidatures et questions",
+    "email": "lescalierclub1@gmail.com",
+    "availableLanguage": "fr"
+   },
+   "sameAs": [
+    "https://www.instagram.com/lescalier.club",
+    "https://www.tiktok.com/@lescalierclub",
+    "https://www.youtube.com/@lescalier_club"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://lescalierclub.fr/#site",
+   "name": "L'Escalier",
+   "url": "https://lescalierclub.fr/",
+   "inLanguage": "fr-FR",
+   "publisher": {
+    "@id": "https://lescalierclub.fr/#club"
+   }
+  }
+ ]
+}
+</script>
+<link rel="icon" type="image/png" href="/media/icone-or.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lescalierclub.fr/">
+<meta property="og:title" content="L’Escalier · On monte ensemble">
+<meta property="og:description" content="Montpellier, 18 à 30 ans. Tu bosses dur et ça n’avance pas ? Le problème n’est peut-être pas ton business.">
+<meta property="og:image" content="https://lescalierclub.fr/media/partage-or.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* Concept : la page est une ascension. On part du parking de Cazevieille, de nuit (0 m),
+   on arrive au dernier étage : la terrasse sur le toit (658 m). Un altimètre suit la montée. */
+:root {
+  --nuit: #15120E;
+  --nuit-2: #1D1914;
+  --trait: #3A332A;
+  --creme: #F4F1E9;
+  --creme-2: #B8B0A1;
+  --orange: #D76634;
+  --braise: #8E3816;
+  --aube: #F3B36B;
+
+  --f-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --f-sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+
+  --t-xs: .78rem; --t-s: .92rem; --t-m: 1.06rem; --t-l: 1.35rem;
+  --t-xl: clamp(2rem, 5.2vw, 3.6rem);
+  --t-xxl: clamp(2.8rem, 9vw, 6.6rem);
+
+  --gutter-l: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+  --max: 1120px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--nuit);
+  color: var(--creme);
+  font-family: var(--f-sans);
+  font-size: var(--t-m);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+.fondateurs { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; justify-content: center; margin: 8px auto 28px; padding: 16px 20px; background: var(--nuit); border: 1px solid var(--orange); border-radius: 14px; max-width: 560px; }
+.fondateurs .f-titre { width: 100%; margin: 0; text-align: center; color: var(--orange); font-size: var(--t-s); letter-spacing: .01em; font-weight: 500; }
+.fondateurs .f-places, .fondateurs .f-compte { margin: 0; color: var(--creme); font-variant-numeric: tabular-nums; }
+.fondateurs .f-places b { color: var(--orange); font-size: 1.6rem; }
+.fondateurs .f-compte b { color: var(--creme); }
+::selection { background: var(--orange); color: var(--nuit); }
+
+/* ---------- BANDEAU DE LA HYPE ---------- */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 31; background: var(--orange); }
+.hype { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; background: var(--orange); color: var(--nuit); }
+.hype-in { max-width: var(--max); margin-inline: auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); padding-block: 8px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 20px;
+  font-weight: 500; font-size: var(--t-s); font-variant-numeric: tabular-nums; }
+.hype-in b { font-weight: 600; }
+.hype-in a { color: var(--nuit); text-underline-offset: 3px; }
+@media (max-width: 600px) {
+  .hype-in { font-size: .8rem; gap: 2px 16px; padding-block: 8px; }
+  .hype-in .long { display: none; }
+}
+
+/* ---------- LETTRE DU FONDATEUR ---------- */
+.portrait { margin: 0; max-width: 380px; }
+.portrait video { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px;
+  filter: contrast(1.06) saturate(.9); box-shadow: 14px 14px 0 var(--braise); background: var(--nuit); }
+/* Vidéo d'Adam au Belaroïa (18/11) : cadre d'origine 9:16, jamais recadrée ; logo L'Escalier à la place du logo de la caméra */
+.portrait-video { position: relative; }
+.portrait-video video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: contain; border-radius: 14px; background: var(--pierre); filter: none; box-shadow: 0 18px 40px rgba(58, 49, 40, .22); }
+.portrait-video .marque { position: absolute; left: 6%; top: 4.6%; display: flex; align-items: center; gap: 6px; padding: 5px 9px; border-radius: 999px;
+  background: rgba(242, 235, 221, .9); color: var(--pierre); font: 800 10px/1 var(--f-sans); letter-spacing: .06em; }
+.portrait-video .marque svg { width: 12px; height: 13px; }
+.portrait-video .son { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); padding: 10px 16px; min-height: 44px;
+  border: 0; border-radius: 999px; background: var(--or); color: #2A231C; font: 600 14px/1 var(--f-sans); cursor: pointer; white-space: nowrap; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+.portrait-video .son[aria-pressed="true"] { background: rgba(242, 235, 221, .92); }
+.portrait figcaption { margin-top: 28px; color: var(--creme-2); font-size: var(--t-s); }
+.lettre .citation { margin-bottom: 24px; }
+.paraphe { font-family: "Herr Von Muellerhoff", cursive; font-size: 3.6rem; line-height: .9; color: var(--creme); margin-top: 8px; }
+
+/* ---------- QUESTIONS ---------- */
+.faq-liens { margin: 36px 0 16px; padding-left: 1.2em; max-width: 760px; } .faq-liens li { margin: 8px 0; }
+.faq { margin-top: 36px; max-width: 760px; border-top: 1px solid var(--trait); }
+.faq details { border-bottom: 1px solid var(--trait); }
+.faq summary { cursor: pointer; list-style: none; padding: 20px 44px 20px 0; position: relative;
+  font-family: var(--f-display); font-size: clamp(1.3rem, 2.6vw, 1.7rem); line-height: 1.25; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  font-family: var(--f-sans); font-size: 1.6rem; color: var(--orange); transition: transform .2s; }
+.faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+.faq details p { margin: 0 0 24px; color: var(--creme-2); max-width: 62ch; }
+@media (prefers-reduced-motion: reduce) { .faq summary::after { transition: none; } }
+
+.wrap {
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-left: var(--gutter-l);
+  padding-right: var(--gutter-r);
+}
+section { position: relative; }
+.band { padding-block: clamp(72px, 12vw, 140px); }
+
+/* Étiquettes d'altitude */
+.alt {
+  display: inline-flex; align-items: center; gap: .6em;
+  font-family: var(--f-sans);
+  font-stretch: 125%;
+  font-weight: 600;
+  font-size: var(--t-s);
+  letter-spacing: .01em;
+  color: var(--orange);
+  font-variant-numeric: tabular-nums;
+}
+.alt::before { content: ""; width: 14px; height: 8px; background:
+  linear-gradient(var(--orange),var(--orange)) 0 100%/5px 3px no-repeat,
+  linear-gradient(var(--orange),var(--orange)) 5px 50%/5px 3px no-repeat,
+  linear-gradient(var(--orange),var(--orange)) 10px 0/4px 3px no-repeat; }
+.alt .lieu { color: var(--creme-2); font-weight: 400; }
+
+h1, h2, h3 { margin: 0; font-weight: 400; text-wrap: balance; }
+h2 {
+  font-family: var(--f-display);
+  font-size: var(--t-xl);
+  line-height: 1.02;
+  letter-spacing: -.01em;
+  margin-top: 16px;
+  max-width: 18ch;
+}
+h2 em, .hero h1 em { font-style: normal; color: var(--orange); }
+.lead { color: var(--creme-2); max-width: 58ch; margin: 24px 0 0; font-size: var(--t-l); line-height: 1.5; }
+p { margin: 0; }
+
+/* ---------- HERO ---------- */
+.hero { overflow: hidden; }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero .wrap { position: relative; padding-block: clamp(28px, 5vw, 48px) clamp(64px, 10vw, 120px); }
+.top {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+.marque { display: inline-flex; align-items: flex-end; gap: 12px; text-decoration: none; }
+.marque svg { width: 38px; height: auto; }
+.marque span {
+  font-family: var(--f-sans); font-stretch: 125%; font-weight: 900;
+  font-size: 1.15rem; letter-spacing: .02em; line-height: 1;
+}
+.top .cta-mini {
+  font-weight: 500; font-size: var(--t-s);
+  text-decoration: none; padding: 12px 16px; border: 1.5px solid var(--creme);
+  transition: background .2s, color .2s;
+}
+.top .cta-mini:hover { background: var(--creme); color: var(--nuit); }
+
+.hero-grid {
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .9fr);
+  gap: clamp(24px, 5vw, 64px); align-items: end; margin-top: clamp(56px, 10vw, 120px);
+}
+.hero h1 {
+  font-family: var(--f-display);
+  font-size: var(--t-xxl);
+  line-height: .95;
+  letter-spacing: -.02em;
+  margin-top: 24px;
+}
+.hero .definition { max-width: 46ch; color: var(--creme-2); font-size: var(--t-m); margin: 0 0 16px; }
+.hero .sous {
+  margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px 24px;
+  font-weight: 400; font-size: var(--t-s); color: var(--creme-2);
+}
+.hero .sous b { color: var(--creme); font-weight: 500; }
+.inscription { margin-top: 44px; padding: clamp(20px, 4vw, 32px); background: var(--nuit); border-radius: 16px; max-width: 640px; color: var(--creme); }
+.inscription h3 { margin: 0 0 6px; font-family: var(--f-display); font-weight: 400; font-size: 1.8rem; line-height: 1.1; }
+.inscription .sous { margin: 0 0 20px; color: var(--creme); opacity: .8; font-size: var(--t-s); }
+.inscription label { display: grid; gap: 6px; margin-bottom: 16px; font-size: var(--t-s); font-weight: 600; }
+.inscription input[type=text], .inscription textarea { width: 100%; box-sizing: border-box; padding: 12px 16px; font: inherit; font-weight: 400; color: var(--creme); background: #221D17; border: 1.5px solid var(--trait); border-radius: 10px; }
+.inscription textarea { min-height: 76px; resize: vertical; }
+.inscription input:focus-visible, .inscription textarea:focus-visible { outline: 2px solid var(--orange); outline-offset: 1px; border-color: var(--orange); }
+.inscription .accord { display: flex; gap: 12px; align-items: flex-start; font-weight: 400; font-size: var(--t-xs); line-height: 1.45; opacity: .85; }
+.inscription .accord input { margin-top: 2px; accent-color: var(--orange); width: 18px; height: 18px; flex: none; }
+.inscription .piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.inscription .btn { margin-top: 6px; border: 0; cursor: pointer; }
+.inscription .retour { margin: 16px 0 0; font-size: var(--t-s); min-height: 1.2em; }
+.inscription.fini form { display: none; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-family: var(--f-sans); font-weight: 600; font-size: var(--t-m);
+  padding: 16px 24px; text-decoration: none; border: 0; cursor: pointer;
+  background: var(--orange); color: var(--nuit);
+  box-shadow: 6px 6px 0 var(--creme);
+  transition: transform .15s, box-shadow .15s;
+}
+.btn:hover { transform: translate(-2px,-2px); box-shadow: 8px 8px 0 var(--creme); }
+.btn:active { transform: translate(4px,4px); box-shadow: 2px 2px 0 var(--creme); }
+.btn.ghost { background: transparent; color: var(--creme); box-shadow: none; border: 1.5px solid var(--trait); }
+.btn.ghost:hover { border-color: var(--creme); transform: none; }
+
+.escalier-hero { width: 100%; max-width: 420px; justify-self: end; }
+.escalier-hero .hm { fill: var(--nuit-2); stroke: var(--trait); stroke-width: 1; transition: fill .45s ease; }
+.escalier-hero .hm-bord { stroke: var(--creme); stroke-width: 6; stroke-linecap: square; }
+.escalier-hero .hm.lit[data-i="0"] { fill: #4A2013; } .escalier-hero .hm.lit[data-i="1"] { fill: #7A3017; }
+.escalier-hero .hm.lit[data-i="2"] { fill: #B84C1C; } .escalier-hero .hm.lit[data-i="3"] { fill: var(--orange); }
+.escalier-hero .hm.lit[data-i="4"] { fill: var(--aube); }
+.roi-saut { transition: transform .38s cubic-bezier(.2,.8,.2,1); }
+.rejouer { font: inherit; color: var(--orange); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; letter-spacing: inherit; text-transform: inherit; }
+.escalier-hero figcaption { margin-top: 16px; font-size: var(--t-xs); color: var(--creme-2); text-align: right; }
+
+/* ---------- MANIFESTE ---------- */
+.manifeste { background: var(--nuit-2); border-block: 1px solid var(--trait); }
+.manifeste .grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 6vw, 80px); align-items: start; }
+.citation {
+  font-family: var(--f-display); font-size: clamp(1.7rem, 3.6vw, 2.7rem); line-height: 1.15; margin: 0;
+}
+.citation em { font-style: normal; color: var(--orange); }
+.manifeste .texte { display: grid; gap: 16px; max-width: 60ch; color: var(--creme-2); font-size: var(--t-l); line-height: 1.55; }
+.manifeste .texte strong { color: var(--creme); font-weight: 500; }
+.signature { display: flex; align-items: center; gap: 16px; margin-top: 12px; color: var(--creme); font-size: var(--t-s); }
+.signature .trait { width: 40px; height: 2px; background: var(--orange); }
+
+/* ---------- MARCHES (interactif) ---------- */
+.rythme { display: flex; flex-wrap: wrap; gap: 1px; background: var(--trait); border: 1px solid var(--trait); margin-top: 40px; }
+.rythme div { flex: 1 1 170px; background: var(--nuit); padding: 20px 24px; }
+.rythme b { display: block; font-family: var(--f-display); font-size: 1.6rem; font-weight: 400; }
+.rythme span { color: var(--creme-2); font-size: var(--t-s); }
+
+.escalier {
+  margin-top: 56px;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end; gap: 0;
+  min-height: 330px;
+}
+.marche {
+  position: relative; display: flex; flex-direction: column; justify-content: flex-start; gap: 6px;
+  text-align: left; font: inherit; color: var(--creme); cursor: pointer;
+  background: var(--nuit-2); border: 0; border-top: 3px solid var(--creme); border-left: 1px solid var(--trait);
+  padding: 16px 16px; transition: background .2s, border-color .2s;
+}
+.marche:nth-child(1) { height: 110px; } .marche:nth-child(2) { height: 165px; } .marche:nth-child(3) { height: 220px; }
+.marche:nth-child(4) { height: 275px; } .marche:nth-child(5) { height: 330px; }
+.marche .n { font-weight: 500; font-size: var(--t-xs); letter-spacing: .01em; color: var(--creme-2); font-variant-numeric: tabular-nums; }
+.marche .nom { font-family: var(--f-display); font-size: clamp(1.1rem, 2.1vw, 1.7rem); line-height: 1.05; }
+.marche:hover { background: #262019; }
+.marche { transition: background .5s ease, color .5s ease; }
+.marche:nth-child(1) { --tint: #4A2013; --ink: var(--creme); } .marche:nth-child(2) { --tint: #7A3017; --ink: var(--creme); }
+.marche:nth-child(3) { --tint: #B84C1C; --ink: var(--nuit); } .marche:nth-child(4) { --tint: var(--orange); --ink: var(--nuit); }
+.marche:nth-child(5) { --tint: var(--aube); --ink: var(--nuit); }
+.marche.lit { background: var(--tint); color: var(--ink); border-top-color: var(--tint); }
+.marche.lit .n { color: var(--ink); opacity: .75; }
+.marche[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--creme); }
+.marche .pion { position: absolute; top: -34px; left: 14px; width: 18px; display: none; }
+.marche[aria-pressed="true"] .pion { display: block; }
+.detail {
+  border: 1px solid var(--trait); border-top: 0; padding: 24px clamp(16px, 3vw, 32px);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 12px 40px; align-items: baseline;
+}
+.detail h3 { font-family: var(--f-display); font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.05; }
+.detail p { color: var(--creme-2); max-width: 56ch; }
+.detail .preuve { grid-column: 2; font-size: var(--t-s); color: var(--creme); }
+.detail .preuve::before { content: "La preuve : "; color: var(--orange); font-weight: 500; }
+.note { margin-top: 16px; font-size: var(--t-s); color: var(--creme-2); max-width: 70ch; }
+
+/* ---------- PILIERS ---------- */
+.piliers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 48px; border-top: 1px solid var(--trait); }
+.pilier { padding: 24px 24px 32px 0; border-bottom: 1px solid var(--trait); display: grid; gap: 8px; align-content: start; }
+.pilier:not(:nth-child(3n+1)) { padding-left: 24px; border-left: 1px solid var(--trait); }
+.pilier h3 { font-family: var(--f-display); font-size: 1.75rem; line-height: 1.1; }
+.pilier p { color: var(--creme-2); font-size: var(--t-s); max-width: 34ch; }
+.voix { margin-top: 28px; font-family: var(--f-display); font-size: var(--t-l); color: var(--creme); }
+
+/* ---------- ACTIVITÉS ---------- */
+.activites { margin-top: 44px; border-top: 1px solid var(--creme); }
+.activite {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr) auto; gap: 8px 32px; align-items: baseline;
+  padding: 24px 0; border-bottom: 1px solid var(--trait);
+}
+.activite h3 { font-family: var(--f-display); font-size: clamp(1.7rem, 3.4vw, 2.6rem); line-height: 1; }
+.activite p { color: var(--creme-2); max-width: 54ch; }
+.activite .quand { font-weight: 500; font-size: var(--t-s); color: var(--orange); white-space: nowrap; }
+.activite.phare h3 { color: var(--orange); }
+
+/* ---------- FAMILLE ---------- */
+.famille .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); margin-top: 44px; }
+.lois { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: loi; }
+.lois li { counter-increment: loi; display: grid; grid-template-columns: 44px minmax(0,1fr); gap: 4px 16px; padding: 16px 0; border-top: 1px solid var(--trait); }
+.lois li::before { content: counter(loi); font-family: var(--f-display); font-size: 2rem; line-height: 1; color: var(--orange); grid-row: span 2; }
+.lois b { font-weight: 500; }
+.lois span { color: var(--creme-2); font-size: var(--t-s); }
+.portes h3 { font-weight: 500; font-size: var(--t-s); color: var(--creme-2); margin-bottom: 16px; }
+.porte { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; padding: 16px 0; border-top: 1px solid var(--trait); flex-wrap: wrap; }
+.porte b { font-family: var(--f-display); font-weight: 400; font-size: 1.5rem; }
+.porte span { color: var(--creme-2); font-size: var(--t-s); }
+
+/* ---------- COMPARATIF ---------- */
+.compare { margin-top: 44px; display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1fr) minmax(0, 1fr); border-top: 1px solid var(--creme); }
+.compare > div { padding: 20px 16px 20px 0; border-bottom: 1px solid var(--trait); }
+.compare .h { font-weight: 500; font-size: var(--t-s); color: var(--creme-2); }
+.compare .h.ici { color: var(--orange); }
+.compare .k { color: var(--creme-2); font-size: var(--t-s); }
+.compare .ailleurs { color: var(--creme-2); text-decoration: line-through; text-decoration-color: var(--braise); text-decoration-thickness: 2px; }
+.compare .nous { font-family: var(--f-display); font-size: 1.45rem; line-height: 1.15; }
+
+/* ---------- SOMMET ---------- */
+.sommet {
+  /* Le dernier étage : l'escalier débouche sur la terrasse du toit (image ElevenLabs du 15/11, validée par Adam) */
+  background: url(/media/sommet-terrasse.jpg) center 62% / cover no-repeat, var(--marbre);
+  color: var(--pierre);
+}
+@media (max-width: 760px) { .sommet { background-image: url(/media/sommet-terrasse-m.jpg); background-position: 50% 70%; } }
+html.avec-3d.scene-prete .sommet.palier { background: url(/media/sommet-terrasse.jpg) center 62% / cover no-repeat, var(--marbre); align-items: flex-end; padding-bottom: 6vh; }
+@media (max-width: 760px) { html.avec-3d.scene-prete .sommet.palier { background-image: url(/media/sommet-terrasse-m.jpg); background-position: 50% 70%; } }
+html.avec-3d.scene-prete .sommet.palier > .wrap { margin-inline: clamp(16px, 5vw, 80px) auto; max-width: min(500px, 92vw); background: rgba(242, 235, 221, .9); }
+.sommet .metres { display: none; }
+@media (max-width: 760px) { html.avec-3d.scene-prete .sommet.palier { align-items: flex-end; } html.avec-3d.scene-prete .sommet.palier > .wrap { margin-inline: auto; } }
+.sommet .wrap { padding-block: clamp(90px, 14vw, 170px) clamp(60px, 9vw, 100px); }
+.sommet .metres {
+  font-family: var(--f-sans); font-stretch: 112%; font-weight: 600;
+  font-size: clamp(4.5rem, 19vw, 13rem); line-height: .82; letter-spacing: -.03em;
+  font-variant-numeric: tabular-nums;
+}
+.sommet .metres small { font-size: .35em; letter-spacing: 0; }
+.sommet h2 { max-width: 16ch; }
+.etapes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: 52px; border-top: 2px solid var(--nuit); }
+.etape { padding: 16px 16px 0 0; display: grid; gap: 6px; align-content: start; }
+.etape .n { font-weight: 600; font-size: var(--t-s); color: var(--nuit); font-variant-numeric: tabular-nums; }
+.etape b { font-family: var(--f-display); font-weight: 400; font-size: 1.5rem; color: var(--nuit); line-height: 1.1; }
+.etape span { font-size: var(--t-s); color: #2A1610; }
+.sommet .actions { margin-top: 48px; }
+.sommet .btn { background: var(--nuit); color: var(--creme); box-shadow: 6px 6px 0 var(--creme); }
+.sommet .btn.ghost { background: transparent; color: var(--nuit); border-color: var(--nuit); box-shadow: none; }
+.lien-note { margin-top: 16px; font-size: var(--t-s); color: var(--nuit); min-height: 1.4em; }
+
+footer { background: var(--aube); color: var(--nuit); }
+footer .wrap { padding-block: 24px calc(24px + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: var(--t-s); }
+footer a { font-weight: 500; }
+
+/* ---------- ALTIMÈTRE ---------- */
+.altimetre {
+  position: fixed; z-index: 20;
+  right: calc(18px + env(safe-area-inset-right, 0px)); top: 50%; transform: translateY(-50%);
+  display: grid; justify-items: end; gap: 12px; pointer-events: none;
+  font-weight: 500; font-size: .75rem; letter-spacing: .01em; color: var(--creme-2);
+  font-variant-numeric: tabular-nums;
+}
+.altimetre .rail { position: relative; width: 2px; height: 46vh; background: var(--trait); }
+.altimetre .rempli { position: absolute; bottom: 0; left: 0; width: 2px; height: 0; background: var(--orange); }
+.altimetre .pion { position: absolute; left: -8px; bottom: 0; width: 18px; transform: translateY(50%); }
+.altimetre .valeur { color: var(--creme); font-size: .82rem; }
+.altimetre .lieu { max-width: 11ch; text-align: right; }
+.altimetre { transition: opacity .3s; }
+.altimetre.arrive { opacity: 0; }
+/* L'altimètre est fixé à droite : on réserve sa place pour qu'il ne passe jamais sur le contenu */
+/* Marges identiques des deux côtés : le contenu reste centré */
+@media (min-width: 861px) and (max-width: 1360px) {
+  .wrap { padding-inline: 84px; }
+  .altimetre .lieu { display: none; }
+}
+
+@media (max-width: 860px) {
+  .hero-grid, .manifeste .grid, .famille .grid { grid-template-columns: minmax(0, 1fr); }
+  .escalier-hero { justify-self: start; max-width: 300px; }
+  .escalier-hero figcaption { text-align: left; }
+  .piliers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pilier:not(:nth-child(3n+1)) { padding-left: 0; border-left: 0; }
+  .pilier:nth-child(2n) { padding-left: 20px; border-left: 1px solid var(--trait); }
+  .activite { grid-template-columns: minmax(0, 1fr); }
+  .detail { grid-template-columns: minmax(0, 1fr); }
+  .detail .preuve { grid-column: 1; }
+  .etapes { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; }
+  .altimetre { right: calc(3px + env(safe-area-inset-right, 0px)); gap: 6px; }
+  .altimetre .rail { height: 30vh; }
+  .altimetre .lieu { display: none; }
+  .altimetre .valeur { background: var(--nuit); border: 1px solid var(--trait); padding: 2px 4px; font-size: .66rem; }
+  .altimetre .pion { width: 13px; left: -5.5px; }
+  .altimetre .valeur { display: none; }
+  .wrap { padding-inline: max(var(--gutter-l), 28px) max(var(--gutter-r), 28px); }
+}
+@media (max-width: 560px) {
+  .piliers { grid-template-columns: minmax(0, 1fr); }
+  .pilier:nth-child(2n) { padding-left: 0; border-left: 0; }
+  .escalier { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 0; }
+  .marche, .marche:nth-child(n) { height: auto; flex-direction: row; align-items: baseline; gap: 16px; border-left: 0; }
+  .marche:nth-child(1) { margin-right: 32%; } .marche:nth-child(2) { margin-right: 24%; } .marche:nth-child(3) { margin-right: 16%; }
+  .marche:nth-child(4) { margin-right: 8%; }
+  .escalier { display: flex; flex-direction: column-reverse; align-items: stretch; }
+  .marche .pion { top: 14px; left: auto; right: 12px; }
+  .marche .pion g { fill: var(--creme); }
+  .compare { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .compare .k { grid-column: 1 / -1; padding-bottom: 0; border-bottom: 0; color: var(--orange); font-weight: 500; font-size: var(--t-s); }
+  .compare .h.vide { display: none; }
+  .etapes { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .escalier-hero .hm, .roi-saut { transition: none; }
+  .btn, .marche { transition: none; }
+}
+.etiquettes { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.etiquettes li { padding: 6px 14px; border: 1px solid currentColor; border-radius: 999px; font-size: var(--t-s); }
+.sommet .etapes { grid-template-columns: repeat(4, minmax(0, 1fr)); border-top-color: var(--pierre); list-style: none; padding: 0; }
+.sommet .etape span:not(.n) { color: var(--pierre); opacity: .8; }
+.formules { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 26px auto 0; max-width: 900px; text-align: left; }
+.formule { border: 1px solid rgba(58,49,40,.2); border-radius: 14px; padding: 16px 18px; }
+.formule b { display: block; margin-bottom: 8px; font-size: var(--t-s); }
+.formule ul { margin: 0; padding-left: 18px; font-size: var(--t-s); line-height: 1.5; }
+.formule.membre { background: rgba(244,194,71,.18); border-color: rgba(184,134,43,.5); }
+@media (max-width: 760px) { .formules { grid-template-columns: 1fr; } }
+.rassure { margin: 18px 0 0; font-size: var(--t-s); }
+.rassure a { color: inherit; text-decoration: underline; text-underline-offset: 3px; display: inline-block; padding-block: 6px; }
+.sommet .secondaire { margin-top: 28px; font-size: var(--t-s); color: var(--pierre); }
+.sommet .secondaire a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.inscription { margin: 28px auto 0; padding: clamp(20px, 4vw, 32px); background: var(--nuit); border-radius: 16px; max-width: 520px; color: var(--creme); text-align: left; }
+.inscription label { display: grid; gap: 6px; margin-bottom: 16px; font-size: var(--t-s); font-weight: 600; }
+.inscription input[type=text] { width: 100%; box-sizing: border-box; padding: 12px 16px; font: inherit; font-weight: 400; color: var(--creme); background: #221D17; border: 1.5px solid rgba(242,235,221,.25); border-radius: 10px; }
+.inscription input:focus-visible { outline: 2px solid var(--aube, #F4C247); outline-offset: 1px; }
+.inscription .accord { display: flex; gap: 12px; align-items: flex-start; font-weight: 400; font-size: var(--t-xs, .8rem); line-height: 1.45; opacity: .85; }
+.inscription .accord input { margin-top: 2px; width: 18px; height: 18px; flex: none; }
+.inscription .piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.sommet .inscription .btn { margin-top: 6px; border: 0; cursor: pointer; background: var(--creme); color: var(--nuit); box-shadow: none; font-size: 1.05rem; padding: 14px 24px; }
+.inscription .retour { margin: 12px 0 0; font-size: var(--t-s); min-height: 1.2em; }
+.inscription.fini form { display: none; }
+.sommet .etape .n, .sommet .etape b { color: var(--pierre); }
+.sommet .etape b { font-size: 1.15rem; }
+@media (max-width: 760px) { .sommet .etapes { grid-template-columns: minmax(0, 1fr); row-gap: 14px; } }
+.sommet .actions { margin-top: 32px; }
+.sommet .actions .btn { font-size: 1.25rem; padding: 20px 36px; }
+
+/* ---------- LA HYPE : bouton flottant + bouton du départ (21/11) ---------- */
+.btn-hype { background: #15120E; color: #F4F1E9; margin-left: 10px; display: inline-flex; align-items: center; gap: 9px; }
+.hype-point { width: 9px; height: 9px; border-radius: 50%; background: #E5483A; flex: none; animation: hype-pouls 1.6s infinite; }
+@keyframes hype-pouls { 0% { box-shadow: 0 0 0 0 rgba(229,72,58,.6); } 70% { box-shadow: 0 0 0 9px rgba(229,72,58,0); } 100% { box-shadow: 0 0 0 0 rgba(229,72,58,0); } }
+.hype-flottant { position: fixed; left: 16px; bottom: 16px; z-index: 50; display: flex; align-items: center; gap: 10px; padding: 10px 12px 10px 14px; border-radius: 99px; background: rgba(21,18,14,.88); color: #F4F1E9; text-decoration: none; font-size: .88rem; box-shadow: 0 10px 30px rgba(0,0,0,.3); backdrop-filter: blur(8px); transition: transform .2s, opacity .3s; }
+.hype-flottant:hover { transform: translateY(-2px); }
+.hype-flottant .hf-voir { background: #F4C247; color: #2A231C; font-weight: 700; padding: 6px 12px; border-radius: 99px; }
+.hype-flottant.cache { opacity: 0; pointer-events: none; transform: translateY(12px); }
+@media (max-width: 560px) { .btn-hype { margin: 10px 0 0; } .hype-flottant { left: 12px; bottom: 12px; font-size: .8rem; } }
+@media (prefers-reduced-motion: reduce) { .hype-point { animation: none; } }
+</style>
+<link rel="stylesheet" href="/montee/montee.css?v=5">
+<!-- Mesure d'audience sans cookie (Simple Analytics) -->
+<script async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
+</head>
+<body>
+<a id="aller-sommet" class="evitement" href="#sommet">Aller au sommet</a>
+<header id="menu"><a class="logo" href="#depart" aria-label="L'Escalier, retour au départ"><svg viewBox="0 0 60 64" aria-hidden="true"><path d="M3 61 V52 H15 V40 H27 V28 H39 V16 H51" fill="none" stroke="var(--pierre)" stroke-width="5" stroke-linecap="square"/><g transform="translate(39.5 0) scale(1.15)" fill="var(--or)"><rect x="4" y="0" width="2" height="3"/><rect x="3" y="1" width="4" height="1"/><rect x="3" y="3" width="4" height="2"/><rect x="2" y="5" width="6" height="1"/><polygon points="3.6,6 6.4,6 7.4,12 2.6,12"/><rect x="2" y="12" width="6" height="2"/></g></svg><span>L’ESCALIER</span></a><nav aria-label="Pages du club"><a href="/le-club/">Le club</a><a href="/rejoindre/">Rejoindre</a><a href="/rendez-vous/">Les rendez-vous</a><a href="/discord/">Discord</a><a href="/questions/">Questions</a><a href="/fondateur/">Le fondateur</a><a href="/journal/">Le journal</a></nav></header>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div id="altitude" aria-live="polite">0 m</div>
+<main id="montee">
+<section class="hero palier" data-etage="0" id="depart">
+  <div class="wrap">
+    <span class="alt">0 m <span class="lieu">Montpellier · le départ</span></span>
+    <h1>On monte <em>ensemble</em>.</h1>
+    <p class="definition">Le club des entrepreneurs de 18 à 30 ans, à Montpellier. Ici, on regarde l’entrepreneur en entier : son corps, sa tête et son business.</p>
+    <div class="actions">
+      <a class="btn" href="https://discord.gg/2WepaSEGy4" target="_blank" rel="noopener">Rejoindre le Discord, gratuit</a>
+    </div>
+    <p class="rassure">Gratuit, et tu pars quand tu veux. <a href="/discord/">Ce qu’il y a dedans →</a></p>
+  </div>
+</section>
+
+<section class="manifeste band palier" data-etage="1" id="palier-adam">
+  <div class="wrap">
+    <span class="alt">120 m <span class="lieu">Pourquoi</span></span>
+    <div class="grid lettre" style="margin-top:28px">
+      <figure class="portrait portrait-video">
+        <video id="video-adam" src="/media/adam-belaroia.mp4" poster="/media/adam-belaroia.jpg" muted loop playsinline preload="metadata" aria-label="Adam Abad, fondateur de L’Escalier, au Belaroïa à Montpellier"></video>
+        <span class="marque"><svg viewBox="0 0 60 64" aria-hidden="true"><path d="M3 61 V52 H15 V40 H27 V28 H39 V16 H51" fill="none" stroke="var(--pierre)" stroke-width="5" stroke-linecap="square"/><g transform="translate(39.5 0) scale(1.15)" fill="var(--or)"><rect x="4" y="0" width="2" height="3"/><rect x="3" y="1" width="4" height="1"/><rect x="3" y="3" width="4" height="2"/><rect x="2" y="5" width="6" height="1"/><polygon points="3.6,6 6.4,6 7.4,12 2.6,12"/><rect x="2" y="12" width="6" height="2"/></g></svg>L’ESCALIER</span>
+        <button type="button" class="son" id="son-adam" aria-pressed="false">Écouter Adam</button>
+      </figure>
+      <div>
+        <p class="citation">« Personne ne devrait monter <em>seul</em>. »</p>
+        <p class="lead">Ce qui m’a fait avancer, ce sont les bonnes personnes autour de moi. Tout le monde n’a pas cette chance. Alors j’ai créé le club où on monte ensemble.</p>
+        <div class="signature"><span class="trait"></span>Adam Abad, fondateur</div>
+        <p class="rassure"><a href="/fondateur/">Mon histoire →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band palier" data-etage="2" id="entree">
+  <div class="wrap">
+    <span class="alt">180 m <span class="lieu">Le constat</span></span>
+    <h2>Tu bosses dur et ça <em>n’avance pas</em> ?</h2>
+    <p class="lead">Le problème n’est peut-être pas ton business.</p>
+    <ul class="etiquettes"><li>Les clients</li><li>Les prix</li><li>La visibilité</li><li>Et si c’était autre chose ?</li></ul>
+  </div>
+</section>
+
+<section class="band palier" data-etage="3" id="semaine">
+  <div class="wrap">
+    <span class="alt">240 m <span class="lieu">Les 3 marches</span></span>
+    <h2>Un entrepreneur, c’est <em>trois marches</em></h2>
+    <p class="lead">Ton corps : as-tu l’énergie de ton ambition ? Ta tête : est-ce qu’elle suit ? Ton business : est-il construit pour monter ?</p>
+    <ul class="etiquettes"><li>Le corps</li><li>La tête</li><li>Le business</li></ul>
+  </div>
+</section>
+
+<section class="manifeste band palier" data-etage="4" id="reseau">
+  <div class="wrap">
+    <span class="alt">360 m <span class="lieu">La marche qui bloque</span></span>
+    <h2>Une te bloque. <em>Rarement celle que tu crois.</em></h2>
+    <p class="lead">On ne la trouve pas avec un test en ligne. On la trouve en vrai, ensemble, avec des gens qui connaissent chaque marche.</p>
+    <ul class="etiquettes"><li>En vrai</li><li>Des intervenants par marche</li><li>Des entrepreneurs de ton âge</li></ul>
+  </div>
+</section>
+
+<section class="band palier" data-etage="5" id="vivre">
+  <div class="wrap">
+    <span class="alt">450 m <span class="lieu">La méthode</span></span>
+    <h2>Tu repars avec <em>une action et une date</em></h2>
+    <p class="lead">Tu poses tes 3 marches. Le groupe ne te donne pas de leçon : il te pose des questions, jusqu’à trouver ce qui bloque vraiment. Puis tu choisis ton action, et on revient voir si elle est faite.</p>
+    <ul class="etiquettes"><li>Des questions</li><li>Une action</li><li>Un suivi</li></ul>
+  </div>
+</section>
+
+<section class="manifeste band famille palier" data-etage="6" id="famille">
+  <div class="wrap">
+    <span class="alt">540 m <span class="lieu">L’esprit du club</span></span>
+    <h2>Exigeants sur le travail. <em>Une famille</em> pour le reste.</h2>
+    <p class="lead">On se dit la vérité, avec respect. Ce qui se dit ici reste ici. Et on fête les victoires des autres comme les siennes.</p>
+    <ul class="etiquettes"><li>La vérité</li><li>La confiance</li><li>Les victoires fêtées</li></ul>
+  </div>
+</section>
+
+<section class="band palier" data-etage="7" id="membre">
+  <div class="wrap">
+    <span class="alt">610 m <span class="lieu">Comment ça marche</span></span>
+    <h2>Comment on <em>monte</em></h2>
+    <div class="formules">
+      <div class="formule"><b>Le Discord, gratuit</b><ul><li>La communauté du club</li><li>Des entrepreneurs de ton âge à rencontrer</li><li>Des tickets offerts pour les Soirées</li></ul></div>
+      <div class="formule"><b>Les Soirées</b><ul><li>Tu prends ton ticket, à petit prix</li><li>Tu découvres ta marche qui bloque, en vrai</li><li>La première arrive bientôt, à Montpellier</li></ul></div>
+      <div class="formule"><b>Les grands événements</b><ul><li>De gros événements d’entrepreneurs à Montpellier</li><li>Être là dès le début, c’est être aux premières loges</li><li>Toujours annoncés d’abord sur le Discord</li></ul></div>
+      <div class="formule membre"><b>Le cercle</b><ul><li>Le noyau dur du club</li><li>Ceux qui grindent ensemble, toute l’année</li><li>Il ouvre après les grands événements</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="manifeste band palier" data-etage="8" id="questions">
+  <div class="wrap">
+    <span class="alt">640 m <span class="lieu">Avant le toit</span></span>
+    <h2>Ce que tu te <em>demandes</em></h2>
+    <div class="faq">
+      <details><summary>Je débute, c’est pour moi ?</summary><p>Oui, si tu as entre 18 et 30 ans et un projet sur lequel tu bosses déjà, même petit : une idée en cours, un premier client, une activité à côté des cours. Il n’y a pas de chiffre d’affaires minimum.</p></details>
+      <details><summary>Je ne connais personne. Je peux venir seul ?</summary><p>Oui. Le club existe pour ça : personne ne devrait monter seul. Tu peux déjà faire connaissance sur le Discord avant ta première Soirée.</p></details>
+      <details><summary>Combien ça coûte ?</summary><p>Le Discord est gratuit. La Soirée demande un ticket à petit prix, annoncé à l’avance, et certains tickets sont offerts sur le Discord.</p></details>
+      <details><summary>On va me vendre une formation ?</summary><p>Non. Adam n’est pas coach et ne vend pas de cours. Il réunit les entrepreneurs, trouve les intervenants qui connaissent chaque marche, et te présente aux personnes qui peuvent t’aider.</p></details>
+      <details><summary>Et si je parle de mes chiffres ?</summary><p>Ils restent dans le club. Ce qui se dit ici reste ici.</p></details>
+      <details><summary>Je ne suis pas à Montpellier.</summary><p>Le Discord est pour toi, où que tu sois en France. Les Soirées, elles, se passent à Montpellier.</p></details>
+    </div>
+    <p class="rassure">Une autre question ? Écris « escalier » à <a href="https://www.instagram.com/lescalier.club" target="_blank" rel="noopener">@lescalier.club</a> sur Instagram. <a href="/questions/">Toutes les questions →</a></p>
+  </div>
+</section>
+
+<section class="sommet palier" data-etage="9" id="sommet">
+  <div class="wrap">
+    <span class="alt" style="color:var(--aube)">Le dernier étage <span class="lieu" style="color:var(--creme)">Le toit</span></span>
+        <h2>Ta première marche, c’est <em style="color:var(--creme)">aujourd’hui</em>.</h2>
+    <div class="actions">
+      <a class="btn" id="lien-discord" href="#sommet">Rejoindre le Discord, gratuit</a>
+    </div>
+    <p class="secondaire">Les tickets de la première Soirée sortent d’abord sur le Discord, avec des places offertes. · <a href="/discord/">Ce qu’il y a dedans →</a> · <a href="/rejoindre/">Comment ça marche →</a></p>
+    <ol class="etapes">
+      <li class="etape"><span class="n">1</span><b>Le Discord, gratuit</b></li>
+      <li class="etape"><span class="n">2</span><b>Ton ticket pour la Soirée</b></li>
+      <li class="etape"><span class="n">3</span><b>Les grands événements</b></li>
+      <li class="etape"><span class="n">4</span><b>Le cercle, le noyau dur</b></li>
+    </ol>
+    <p class="lien-note" id="lien-note" aria-live="polite"></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>L’Escalier · club d’entrepreneurs 18-30 ans · Montpellier, Hérault</span>
+    <a href="mailto:lescalierclub1@gmail.com">lescalierclub1@gmail.com</a>
+    <span class="pied-pages"><a href="/le-club/">Le club</a> · <a href="/rejoindre/">Rejoindre</a> · <a href="/rendez-vous/">Les rendez-vous</a> · <a href="/discord/">Discord</a> · <a href="/questions/">Questions</a> · <a href="/fondateur/">Le fondateur</a> · <a href="/journal/">Le journal</a></span>
+    <a id="lien-insta" href="#sommet">Suivre la montée sur Instagram</a>
+  </div>
+</footer>
+
+<script>
+// Liens à compléter avant la mise en ligne
+const LIENS = {
+  discord: "https://discord.gg/2WepaSEGy4",
+  instagram: "https://www.instagram.com/lescalier.club"
+};
+
+// Vidéo d'Adam : muette en boucle quand on la voit, « Écouter Adam » remet le son depuis le début
+(function videoAdam() {
+  const v = document.getElementById('video-adam'), b = document.getElementById('son-adam');
+  if (!v || !b) return;
+  const lire = () => { const p = v.play(); if (p) p.catch(() => {}); };
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? lire() : v.pause()), { threshold: .35 }).observe(v);
+  else lire();
+  b.addEventListener('click', () => {
+    const ecoute = b.getAttribute('aria-pressed') === 'true';
+    if (ecoute) { v.muted = true; v.loop = true; b.setAttribute('aria-pressed', 'false'); b.textContent = 'Écouter Adam'; }
+    else { v.muted = false; v.loop = false; v.currentTime = 0; lire(); b.setAttribute('aria-pressed', 'true'); b.textContent = 'Couper le son'; }
+  });
+  v.addEventListener('ended', () => { v.muted = true; v.loop = true; b.setAttribute('aria-pressed', 'false'); b.textContent = 'Réécouter Adam'; lire(); });
+})();
+(function liens() {
+  const note = document.getElementById("lien-note");
+  [["lien-discord", LIENS.discord], ["lien-insta", LIENS.instagram]].forEach(([id, url]) => {
+    const a = document.getElementById(id); if (!a) return;
+    if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
+    else a.addEventListener("click", e => { e.preventDefault(); note.textContent = "Le lien arrive très bientôt. En attendant, écris-nous sur Instagram."; });
+  });
+})();
+
+
+// Le départ : le roi gravit les 5 marches, chacune se teinte quand il s'y pose
+(function montee() {
+  const marches = [...document.querySelectorAll("#hero-esc .hm")], roi = document.getElementById("hero-roi"); if (!roi) return;
+  const pos = i => { const r = marches[i]; return [(+r.getAttribute("x")) + 4.8, (+r.getAttribute("y")) - 67]; };
+  const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let minuteurs = [];
+  function poser(i) {
+    const [x, y] = pos(i);
+    roi.style.transform = `translate(${x}px, ${y}px)`;
+    marches.forEach((m, j) => m.classList.toggle("lit", j <= i));
+  }
+  function jouer() {
+    minuteurs.forEach(clearTimeout); minuteurs = [];
+    if (calme) { poser(4); return; }
+    poser(0);
+    for (let i = 1; i < 5; i++) minuteurs.push(setTimeout(() => poser(i), 350 + i * 480));
+  }
+  document.getElementById("rejouer").addEventListener("click", jouer);
+  jouer();
+})();
+
+// Comment on monte : les marches se teintent à mesure qu'on descend dans la page
+(function marchesAuDefilement() {
+  const esc = document.querySelector(".escalier"), btns = [...document.querySelectorAll(".marche")]; if (!esc) return;
+  let choisiParClic = false, derniere = -2, attente = false;
+  btns.forEach(b => b.addEventListener("click", () => { choisiParClic = true; }));
+  function maj() {
+    attente = false;
+    const r = esc.getBoundingClientRect();
+    const p = (innerHeight * 0.85 - r.top) / (r.height + innerHeight * 0.35);
+    const k = Math.max(-1, Math.min(4, Math.floor(p * 5)));
+    if (k === derniere) return;
+    derniere = k;
+    btns.forEach((b, i) => b.classList.toggle("lit", i <= k));
+    if (!choisiParClic && k >= 0) btns[k].click(), choisiParClic = false;
+  }
+  addEventListener("scroll", () => { if (!attente) { attente = true; requestAnimationFrame(maj); } }, { passive: true });
+  maj();
+})();
+
+
+</script>
+<script type="module" src="/montee/montee.js"></script>
+</body>
+</html>
