@@ -29,3 +29,15 @@ if (section) {
   marches.forEach((m, i) => m.addEventListener('click', () => !tel.matches && scrollTo({ top: section.offsetTop + (DEBUTS[i] + DUREE + .12) * plateau.offsetHeight, behavior: calme.matches ? 'auto' : 'smooth' })));
   dessiner();
 }
+// Le billet : ses marches montent quand il arrive à l'écran, et il suit la souris sur ordinateur.
+const ticket = document.querySelector('.ticket');
+if (ticket && !calme.matches && !tel.matches) {
+  const voir = () => { if (ticket.getBoundingClientRect().top > innerHeight * .62) return; removeEventListener('scroll', voir); clearInterval(garde); ticket.classList.add('monte'); ticket.classList.remove('attend'); };
+  const garde = setInterval(voir, 500); // au cas où le navigateur ne signale pas le défilement
+  ticket.classList.add('attend'); addEventListener('scroll', voir, { passive: true }); voir();
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const tk = ticket.firstElementChild, pose = (x, y) => { tk.style.setProperty('--rx', `${x}deg`); tk.style.setProperty('--ry', `${y}deg`); };
+    ticket.addEventListener('pointermove', e => { if (tel.matches) return; const r = ticket.getBoundingClientRect(); pose(((e.clientX - r.left) / r.width - .5) * 5, (.5 - (e.clientY - r.top) / r.height) * 4); });
+    ticket.addEventListener('pointerleave', () => pose(0, 0));
+  }
+}
