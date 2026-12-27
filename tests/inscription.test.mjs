@@ -25,6 +25,14 @@ for (const app of ['desktop', 'mobile']) {
     await p.click('#retour'); assert.equal(await p.inputValue('#ville'), 'Nîmes'); });
   test(`${app} vieil-iphone`, async () => { const p = await ouvrir(); await p.evaluate(() => { delete AbortSignal.timeout; });
     await remplir(p); await p.check('#accord'); await p.click('#suite'); await p.waitForSelector('#merci:visible', { timeout: 5000 }); assert.equal(p.envois.length, 1); });
+  test(`${app} image-a-partager`, async () => { const p = await ouvrir(); await remplir(p); await p.check('#accord'); await p.click('#suite');
+    await p.waitForSelector('#story:visible', { timeout: 8000 });
+    assert.deepEqual(await p.evaluate(async () => { const i = document.getElementById('story-image'); await i.decode(); return [i.naturalWidth, i.naturalHeight, i.src.slice(0, 15)]; }), [1080, 1920, 'data:image/jpeg']);
+    await p.evaluate(() => { navigator.canShare = () => true; navigator.share = async d => { window.recu = [d.files.length, d.files[0].type, d.files[0].size > 50000]; }; });
+    await p.click('#story-partager'); assert.deepEqual(await p.evaluate(() => window.recu), [1, 'image/jpeg', true]); });
+  test(`${app} sans-image`, async () => { const p = await ouvrir(); await p.route('**/site/story.jpg*', r => r.abort());
+    await remplir(p); await p.check('#accord'); await p.click('#suite'); await p.waitForSelector('#merci:visible'); await p.waitForTimeout(300);
+    assert.equal(await p.isVisible('#story'), false); assert.ok(await p.isVisible('#partager')); });
   test(`${app} pas-de-debordement`, async () => { const p = await ouvrir();
     assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     const b = await p.locator('#principal').boundingBox(); assert.ok(b.y + b.height <= p.viewportSize().height, 'bouton sous la ligne de flottaison'); });

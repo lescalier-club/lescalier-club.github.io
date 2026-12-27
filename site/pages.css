@@ -201,3 +201,8 @@ sup{font-size:.65em;line-height:0}
 .tk-duo{left:52%;bottom:calc(4*var(--r) + 3px)}
 .tk-ta{flex-direction:row;justify-content:flex-start;gap:14px;padding:26px 22px;border-left:0;border-top:2px dashed rgba(13,22,38,.32)}.tk-pr{flex:1;font-size:16px}.tk-pr b{font-size:50px}.tk-p2 b{font-size:38px;margin-top:11px}}
 @media (max-width:900px),(max-height:520px){.ticket.attend .tk-pas li{transform:none}.ticket.attend .tk-duo{opacity:1;transform:translateX(-50%)}}
+/* L'image à partager après l'inscription */
+.story{display:grid;grid-template-columns:180px 1fr;gap:26px;align-items:center;margin-top:26px}.story[hidden]{display:none}.story img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 18px 34px -16px rgba(12,30,62,.5);-webkit-touch-callout:default}.story h4{margin:0;font:650 26px/1.1 var(--titre);letter-spacing:-.03em;color:var(--encre)}.merci .story p{margin-top:10px;font-size:17px}.merci .story .btn{margin-top:18px;min-height:60px;font-size:18px}
+button.second{padding:0;border:0;background:none;font:inherit;font-weight:500;color:var(--encre);text-decoration:underline;cursor:pointer;margin-right:22px}
+@media (max-width:900px){.story{grid-template-columns:1fr;gap:18px}.story img{width:min(230px,70%);margin:0 auto}}
+.merci .note:empty{display:none}.merci .second{display:flex;width:max-content;max-width:100%}

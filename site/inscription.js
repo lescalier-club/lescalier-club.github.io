@@ -32,8 +32,9 @@ async function envoyer() {
     const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: arret.signal,
       body: JSON.stringify({ prenom: f.prenom.value, contact: f.mail.value, projet: `Il me manque : ${f.manque.value}`, marche, accord: $('accord').checked, site_web: f.site_web.value }) });
     if (!r.ok) throw new Error(r.status);
-    $('merci-prenom').textContent = `, ${f.prenom.value}`;
+    $('merci-prenom').textContent = `, ${f.prenom.value.replace(/^./u, l => l.toLocaleUpperCase('fr'))}`;
     $('merci-texte').textContent = `Tu seras prévenu avant tout le monde à l'ouverture des billets. En attendant, je cherche ce qu'il te manque : ${f.manque.value}. La liste arrive le dimanche.`;
+    if (window.preparerStory) window.preparerStory(f.prenom.value);
     form.hidden = $('intro').hidden = true; $('merci').hidden = false; $('collant').hidden = true;
     $('titre-form').textContent = 'Rendez-vous le 3 juillet'; $('merci').focus({ preventScroll: true }); $('inscription').scrollIntoView();
   } catch (e) {

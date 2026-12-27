@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Geist:wght@400..600&display=swap">
 <link rel="stylesheet" href="/site/style.css?v=5">
-<link rel="stylesheet" href="/site/pages.css?v=7">
+<link rel="stylesheet" href="/site/pages.css?v=8">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Event","name":"L'Escalier, Édition 01","startDate":"2027-07-03","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled","location":{"@type":"Place","name":"Montpellier","address":{"@type":"PostalAddress","addressLocality":"Montpellier","addressCountry":"FR"}},"organizer":{"@id":"https://lescalierclub.fr/#club"},"description":"150 jeunes de 18 à 30 ans qui montent leur business, réunis une journée à Montpellier."},{"@type":"Organization","@id":"https://lescalierclub.fr/#club","name":"L'Escalier","url":"https://lescalierclub.fr/","logo":"https://lescalierclub.fr/media/logo-main-tendue.png","image":"https://lescalierclub.fr/site/partage.jpg?v=2","description":"L'Escalier réunit les 18-30 ans qui montent leur business, à Montpellier. Fondé en octobre 2026 par Adam Abad."},{"@type":"WebSite","@id":"https://lescalierclub.fr/#site","url":"https://lescalierclub.fr/","name":"L'Escalier","inLanguage":"fr-FR"}]}</script>
 </head>
 <body>
@@ -140,14 +140,15 @@
       <div class="actions"><button type="button" class="retour" id="retour" hidden>Retour</button><button class="btn" id="suite" type="submit">Continuer</button></div>
       <noscript><p>Ton navigateur bloque le formulaire. Écris-moi à <a href="mailto:lescalierclub1@gmail.com">lescalierclub1@gmail.com</a>.</p></noscript>
     </form>
-    <div class="merci" id="merci" tabindex="-1" hidden><h3>C'est noté<span id="merci-prenom"></span></h3><p id="merci-texte"></p><p>Tu viens avec quelqu'un&nbsp;? Envoie-lui la page.</p>
-    <button class="btn" id="partager" type="button">L'envoyer à un pote<svg class="fl" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><p class="note" id="copie" role="status"></p><a class="second" href="https://www.instagram.com/lescalier.club/" rel="noopener">Suivre le club sur Instagram</a></div>
+    <div class="merci" id="merci" tabindex="-1" hidden><h3>C'est noté<span id="merci-prenom"></span></h3><p id="merci-texte"></p>
+    <div class="story" id="story" hidden><img id="story-image" width="1080" height="1920" alt=""><div><h4>Ton image est prête.</h4><p>Mets-la en story pour inviter tes amis à te rejoindre.</p><button class="btn" id="story-partager" type="button">Partager mon image<svg class="fl" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><p class="note" id="story-note" role="status"></p></div></div>
+    <button class="second" id="partager" type="button">Envoyer la page à un pote</button><p class="note" id="copie" role="status"></p><a class="second" href="https://www.instagram.com/lescalier.club/" rel="noopener">Suivre le club sur Instagram</a></div>
   </div>
 </div></section>
 </main>
 <footer><div class="large"><a class="logo" href="/" aria-label="L'Escalier, accueil"><img class="embleme" src="/site/logo.svg" alt="" width="900" height="794"><img class="nom-logo" src="/site/nom.svg" alt="L'Escalier" width="1000" height="144"></a><p>Tes réponses sont gardées par Adam Abad pour les présentations et les mails de la liste, jusqu'à ce que tu lui demandes de les effacer.</p><p class="liens-pied"><a href="#programme">L'événement</a><a href="#affiche">L'affiche</a><a href="#billet">Le billet</a><a href="#questions">Questions</a><a href="/fondateur/">Qui organise</a><a href="mailto:lescalierclub1@gmail.com">Contact</a><a href="/mentions-legales/">Mentions légales</a><a href="https://www.instagram.com/lescalier.club">Instagram</a><a href="https://www.tiktok.com/@lescalierclub">TikTok</a><a href="https://www.youtube.com/@lescalier_club">YouTube</a></p></div></footer>
 <div class="collant" id="collant" hidden><a class="btn" href="#inscription" data-vers>Je veux ma place<svg class="fl" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></div>
-<script src="/site/inscription.js?v=8"></script><script type="module" src="/site/marches.js?v=6"></script><script src="/site/commun.js?v=5"></script>
+<script src="/site/story.js?v=1"></script><script src="/site/inscription.js?v=9"></script><script type="module" src="/site/marches.js?v=6"></script><script src="/site/commun.js?v=5"></script>
 <script async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
 </body>
 </html>
